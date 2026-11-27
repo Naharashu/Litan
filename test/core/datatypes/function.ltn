@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function function_arity() {
+	fn function_arity() {
 		assert_equal_strict(lambda(){}->arity(), 0);
 		assert_equal_strict(lambda(x){}->arity(), 1);
 		assert_equal_strict(lambda(x,y){}->arity(), 2);
@@ -7,7 +7,7 @@ namespace sphinx::test {
 
 
 
-	function function_arity_variadic() {
+	fn function_arity_variadic() {
 		assert_equal_strict(lambda(args...){}->arity(), 0);
 		assert_equal_strict(lambda(x,args...){}->arity(), 1);
 		assert_equal_strict(lambda(x,y,args...) {}->arity(), 2);
@@ -15,7 +15,7 @@ namespace sphinx::test {
 
 
 
-	function function_is_variadic() {
+	fn function_is_variadic() {
 		assert_false(lambda(){}->is_variadic());
 		assert_false(lambda(x){}->is_variadic());
 		assert_false(lambda(x,y) {}->is_variadic());
@@ -26,7 +26,7 @@ namespace sphinx::test {
 
 
 
-	function function_call() {
+	fn function_call() {
 		assert_equal_strict(lambda() { return 42; }->call([]), 42);
 		assert_equal_strict(lambda(a,b,c) { return a+b+c; }->call((1,2,3)), 6);
 	}

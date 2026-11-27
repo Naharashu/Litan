@@ -1,26 +1,26 @@
 namespace std {
-	function arity(id) const 
+	fn arity(id) const 
 		=> build_in(fx_arity)
 	
 	
 	
-	function invoke(fx, params) 
+	fn invoke(fx, params) 
 		=> build_in(fx_invoke)
 	
 	
 	
-	function is_variadic(fx) const 
+	fn is_variadic(fx) const 
 		=> build_in(fx_is_variadic)
 	
 
 
-	function chain(f1, f2) const
+	fn chain(f1, f2) const
 		=> lambda [f1, f2] (x) 
 			=> (f2)((f1)(x))
 
 
 
-	function is_successful(fx) {
+	fn is_successful(fx) {
 		fx();
 		return true;
 	}

@@ -1,24 +1,24 @@
 namespace sphinx::test {
-	function map_existing() {
-		var map = [42:1337];
+	fn map_existing() {
+		let map = [42:1337];
 		assert_equal_strict(map[42], 1337);
 	}
 
 
 
-	function map_missing() {
-		var map = [42:1337];
+	fn map_missing() {
+		let map = [42:1337];
 		assert_equal_strict(map[123], null);
 	}
 
 
 
-	function map_empty() {
-		var map1 = [:];
+	fn map_empty() {
+		let map1 = [:];
 		assert_equal_strict(map1[123], null);
 		assert_true(std::empty(map1));
 
-		var map2 = std::make_map();
+		let map2 = std::make_map();
 		assert_equal_strict(map2[123], null);
 		assert_true(std::empty(map2));
 

@@ -1,99 +1,99 @@
 namespace std {
-	function min(a, b) const
+	fn min(a, b) const
 		=> build_in(math_min)
 	
 
 
-	function max(a, b) const
+	fn max(a, b) const
 		=> build_in(math_max)
 	
 
 
-	function clamp(x, min, max) const
+	fn clamp(x, min, max) const
 		=> build_in(math_clamp)
 
 
 
-	function round(a) const
+	fn round(a) const
 		=> build_in(math_round)
 
 
 
-	function floor(b) const
+	fn floor(b) const
 		=> build_in(math_floor)
 
 
 
-	function ceil(b) const
+	fn ceil(b) const
 		=> build_in(math_ceil)
 
 
 
-	function abs(b) const
+	fn abs(b) const
 		=> build_in(math_abs)
 
 
 
-	function hypot(a, b) const
+	fn hypot(a, b) const
 		=> build_in(math_hypot)
 
 
 
-	function sqrt(a) const
+	fn sqrt(a) const
 		=> build_in(math_sqrt)
 
 
 
-	function cbrt(a) const 
+	fn cbrt(a) const 
 		=> a ** (1.0/3.0) 
 	
 
 
-	function log(x, b) const
+	fn log(x, b) const
 		=> build_in(math_log)
 
 
 
-	function ld(x) const
+	fn ld(x) const
 		=> build_in(math_ld)
 
 
 
-	function lg(x) const
+	fn lg(x) const
 		=> build_in(math_lg)
 
 
 
-	function ln(x) const
+	fn ln(x) const
 		=> build_in(math_ln)
 
 
 
-	function pow(b, e) const => b**e
+	fn pow(b, e) const => b**e
 
 
 
-	function sin(b) const 
+	fn sin(b) const 
 		=> build_in(math_sin)
 
 
 
-	function cos(b) const
+	fn cos(b) const
 		=> build_in(math_cos)
 
 
 
-	function tan(b) const
+	fn tan(b) const
 		=> build_in(math_tan)
 
 
 
-	function lerp(a, b, t) const 
+	fn lerp(a, b, t) const 
 		=> a + t * (b-a)
 
 
 
-	function is_between(value, min, max) const
+	fn is_between(value, min, max) const
 		=> value >= min && value <= max
 
 

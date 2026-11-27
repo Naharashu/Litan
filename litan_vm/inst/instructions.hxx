@@ -95,4 +95,7 @@ namespace ltn::vm::inst {
 	void member_write(VMCore & core);
 	void static_read(VMCore & core);
 	void static_write(VMCore & core);
+
+	void pop_store(VMCore & core);
+	void push_int_const(VMCore & core);
 }

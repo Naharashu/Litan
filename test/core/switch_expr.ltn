@@ -1,6 +1,6 @@
 namespace sphinx::test {
-	function switch_expr_int() {
-		var fx = lambda (x) => switch(x) {
+	fn switch_expr_int() {
+		let fx = lambda (x) => switch(x) {
 			case -3 => 7
 			case -2 => 8
 			case -1 => 9
@@ -18,8 +18,8 @@ namespace sphinx::test {
 
 
 
-	function switch_expr_other() {
-		var fx = lambda (x) => switch(x) {
+	fn switch_expr_other() {
+		let fx = lambda (x) => switch(x) {
 			case 'A' => 1
 			case "A" => 2
 			case [] =>  3
@@ -33,8 +33,8 @@ namespace sphinx::test {
 
 
 
-	function switch_expr_default() {
-		var fx = lambda (x) => switch(x) {
+	fn switch_expr_default() {
+		let fx = lambda (x) => switch(x) {
 			case 0 => true
 			else   => false
 		};
@@ -46,8 +46,8 @@ namespace sphinx::test {
 
 
 
-	function switch_expr_default_null() {
-		var fx = lambda (x) => switch(x) {
+	fn switch_expr_default_null() {
+		let fx = lambda (x) => switch(x) {
 			case 0 => true
 		};
 

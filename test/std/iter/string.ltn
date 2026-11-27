@@ -1,13 +1,13 @@
 namespace sphinx::test {
-	function std_iter_string_empty() {
-		var iter = std::iter::iter("");
+	fn std_iter_string_empty() {
+		let iter = std::iter::iter("");
 		assert_true(std::iter::is_stop(std::iter::next(iter)));
 	}
 
 
 
-	function std_iter_string() {
-		var iter = std::iter::iter("ABC");
+	fn std_iter_string() {
+		let iter = std::iter::iter("ABC");
 		
 		assert_equal_strict(std::iter::get(iter), 'A'); 
 		assert_equal_strict(std::iter::next(iter), 'A'); 
@@ -19,8 +19,8 @@ namespace sphinx::test {
 
 
 
-	function std_iter_string_underflow() {
-		var iter = std::iter::iter("ABC");
+	fn std_iter_string_underflow() {
+		let iter = std::iter::iter("ABC");
 		
 		std::iter::move(iter, -1);
 		assert_true(std::iter::is_stop(std::iter::next(iter)));
@@ -28,8 +28,8 @@ namespace sphinx::test {
 
 
 
-	function std_iter_string_overflow() {
-		var iter = std::iter::iter("ABC");
+	fn std_iter_string_overflow() {
+		let iter = std::iter::iter("ABC");
 		
 		std::iter::move(iter, 3);
 		assert_true(std::iter::is_stop(std::iter::get(iter)));
@@ -37,9 +37,9 @@ namespace sphinx::test {
 
 
 
-	function std_iter_string_clone() {
-		var iter1 = std::iter::iter("ABC");
-		var iter2 = std::clone(iter1);
+	fn std_iter_string_clone() {
+		let iter1 = std::iter::iter("ABC");
+		let iter2 = std::clone(iter1);
 		std::iter::move(iter1, 1);
 		assert_equal_strict(std::iter::get(iter1), 'B'); 
 		assert_equal_strict(std::iter::get(iter2), 'A'); 

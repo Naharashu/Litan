@@ -1,6 +1,6 @@
 namespace sphinx::test {
-	function switch_stmt_int() {
-		var fx = lambda (x) { switch(x) {
+	fn switch_stmt_int() {
+		let fx = lambda (x) { switch(x) {
 			case -3 => return 7;
 			case -2 => return 8;
 			case -1 => return 9;
@@ -18,8 +18,8 @@ namespace sphinx::test {
 
 
 	
-	function switch_stmt_ther() {
-		var fx = lambda (x) { switch(x) {
+	fn switch_stmt_ther() {
+		let fx = lambda (x) { switch(x) {
 			case 'A' => return 1;
 			case "A" => return 2;
 			case [] =>  return 3;
@@ -33,8 +33,8 @@ namespace sphinx::test {
 
 
 
-	function switch_stmt_default() {
-		var fx = lambda (x) { switch(x) {
+	fn switch_stmt_default() {
+		let fx = lambda (x) { switch(x) {
 			case 0 => return true;
 			else   => return false;
 		}};
@@ -46,8 +46,8 @@ namespace sphinx::test {
 
 
 
-	function switch_stmt_default_null() {
-		var fx = lambda (x) { switch(x) {
+	fn switch_stmt_default_null() {
+		let fx = lambda (x) { switch(x) {
 			case 0 => return true;
 		}};
 
@@ -58,10 +58,10 @@ namespace sphinx::test {
 
 
 
-	function switch_stmt_scope() {
-		var a = 42;
+	fn switch_stmt_scope() {
+		let a = 42;
 		switch(1) {
-			case 1 => var a = 1337;
+			case 1 => let a = 1337;
 		}
 		assert_equal(a, 42);
 	}

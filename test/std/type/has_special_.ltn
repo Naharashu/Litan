@@ -1,6 +1,6 @@
 namespace sphinx::test {
 	
-	var valid = [
+	let valid = [
 		.__add__ = lambda(self, other) => null,
 		.__sub__ = lambda(self, other) => null,
 		.__mlt__ = lambda(self, other) => null,
@@ -12,7 +12,7 @@ namespace sphinx::test {
 		.__bool__ = lambda(self) => null,
 	];
 	
-	var invalid_arity = [
+	let invalid_arity = [
 		.__add__ = lambda(self) => null,
 		.__sub__ = lambda(self) => null,
 		.__mlt__ = lambda(self) => null,
@@ -24,7 +24,7 @@ namespace sphinx::test {
 		.__bool__ = lambda(self, other) => null,
 	];
 	
-	var invalid_variadic = [ 
+	let invalid_variadic = [ 
 		.__add__ = lambda(self, other, args...) => null,
 		.__sub__ = lambda(self, other, args...) => null,
 		.__mlt__ = lambda(self, other, args...) => null,
@@ -36,11 +36,11 @@ namespace sphinx::test {
 		.__bool__ = lambda(self, other, args...) => null,
 	];
 	
-	var invalid_no_function  = [ .x = null ];
+	let invalid_no_function  = [ .x = null ];
 
 
 	namespace utils {
-		function test_is_xable(test) {
+		fn test_is_xable(test) {
 			assert_true(test(valid));
 			assert_false(test(invalid_arity));
 			assert_false(test(invalid_variadic));
@@ -49,13 +49,13 @@ namespace sphinx::test {
 	}
 
 
-	function std_has_special_add() => utils::test_is_xable(&std::has_special_add(_))
-	function std_has_special_sub() => utils::test_is_xable(&std::has_special_sub(_))
-	function std_has_special_mlt() => utils::test_is_xable(&std::has_special_mlt(_))
-	function std_has_special_div() => utils::test_is_xable(&std::has_special_div(_))
-	function std_has_special_mod() => utils::test_is_xable(&std::has_special_mod(_))
-	function std_has_special_pow() => utils::test_is_xable(&std::has_special_pow(_))
-	function std_has_special_str() => utils::test_is_xable(&std::has_special_str(_))
-	function std_has_special_cmp() => utils::test_is_xable(&std::has_special_cmp(_))
-	function std_has_special_bool() => utils::test_is_xable(&std::has_special_bool(_))
+	fn std_has_special_add() => utils::test_is_xable(&std::has_special_add(_))
+	fn std_has_special_sub() => utils::test_is_xable(&std::has_special_sub(_))
+	fn std_has_special_mlt() => utils::test_is_xable(&std::has_special_mlt(_))
+	fn std_has_special_div() => utils::test_is_xable(&std::has_special_div(_))
+	fn std_has_special_mod() => utils::test_is_xable(&std::has_special_mod(_))
+	fn std_has_special_pow() => utils::test_is_xable(&std::has_special_pow(_))
+	fn std_has_special_str() => utils::test_is_xable(&std::has_special_str(_))
+	fn std_has_special_cmp() => utils::test_is_xable(&std::has_special_cmp(_))
+	fn std_has_special_bool() => utils::test_is_xable(&std::has_special_bool(_))
 }

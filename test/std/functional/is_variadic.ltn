@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function std_fx_is_variadic() {
+	fn std_fx_is_variadic() {
 		assert_false(std::is_variadic(lambda() => null));
 		assert_true(std::is_variadic(lambda(args...) => null));
 		assert_true(std::is_variadic(lambda(a, b, args...) => null));

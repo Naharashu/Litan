@@ -126,6 +126,42 @@ namespace ltn::c {
 
 
 
+		std::uint64_t is_newi_small(std::span<const inst::Inst> span) {
+			if(span.empty()) return 0;
+			const auto * instruction = std::get_if<inst::InstByte>(&span.front());
+			return instruction && instruction->opcode == OpCode::NEWI_SMALL ? 1 : 0;
+		}
+
+
+
+		std::uint64_t is_store_x(std::span<const inst::Inst> span) {
+			if(span.empty()) return 0;
+			const auto * instruction = std::get_if<inst::InstUint64>(&span.front());
+			return instruction && instruction->opcode == OpCode::STORE_X ? 1 : 0;
+		}
+
+
+
+		std::vector<inst::Inst> replace_small_int_store(std::span<const inst::Inst> match) {
+			if(match.size() != 2) {
+				throw std::runtime_error{"Invalid NEWI_SMALL/STORE_X match"};
+			}
+
+			const auto * push = std::get_if<inst::InstByte>(&match[0]);
+			const auto * store = std::get_if<inst::InstUint64>(&match[1]);
+			if(!push || !store) {
+				throw std::runtime_error{"Invalid NEWI_SMALL/STORE_X match"};
+			}
+
+			const auto value = static_cast<std::int8_t>(push->value);
+			return {
+				inst::push_int_const(value),
+				inst::pop_store(store->value),
+			};
+		}
+
+
+
 		const Search null_and_return = sequeunce(inst::null(), inst::retvrn());
 
 
@@ -200,6 +236,10 @@ namespace ltn::c {
 				.search = sequeunce(is_call, inst::retvrn()),
 				.replace = replace_with_tail,
 			},
+			Pattern {
+				.search = sequeunce(is_newi_small, is_store_x),
+				.replace = replace_small_int_store,
+			}
 		};
 
 

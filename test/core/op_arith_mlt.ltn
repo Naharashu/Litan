@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function mlt_numeric() {
+	fn mlt_numeric() {
 		test_name("operator: l * r");
 
 		assert_equal(true * true, 1);
@@ -14,7 +14,7 @@ namespace sphinx::test {
 
 
 
-	function mlt_except() {
+	fn mlt_except() {
 		test_name("operator: l * r except");
 
 		assert_except(lambda => (null) * (null));
@@ -31,7 +31,7 @@ namespace sphinx::test {
 
 
 
-	function mlt_string() {
+	fn mlt_string() {
 		test_name("operator: l * r (string x any)");
 
 		assert_equal_strict("XYZ" * true, "XYZ");

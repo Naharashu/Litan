@@ -1,5 +1,5 @@
 namespace sphinx::test {
-    function logand() {
+    fn logand() {
 		test_name("operator: l && r");
 
 		assert_equal(true && true, true);
@@ -10,11 +10,11 @@ namespace sphinx::test {
 
 
 
-	function logand_short_circuit() {
+	fn logand_short_circuit() {
 		test_name("operator: l && r short_circuit");
 
-		var test_short = lambda(a, b) {
-			var second = std::mono(false);
+		let test_short = lambda(a, b) {
+			let second = std::mono(false);
 			a && iife { second.value = true; return b; };
 			return second.value;
 		};

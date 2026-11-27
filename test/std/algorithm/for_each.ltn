@@ -1,6 +1,6 @@
 namespace sphinx::test {
 	namespace local {
-		function accumulator(sum) {
+		fn accumulator(sum) {
 			return lambda[sum](elem) {
 				sum.value = sum.value + elem;
 			};
@@ -9,47 +9,47 @@ namespace sphinx::test {
 
 
 	
-	function std_for_each_array() {
-		var sum_int = [.value = 0];
+	fn std_for_each_array() {
+		let sum_int = [.value = 0];
 		std::for_each([1,2,3], local::accumulator(sum_int));
 		assert_equal_strict(6, sum_int.value);
 
-		var sum_mix = [.value = 0];
+		let sum_mix = [.value = 0];
 		std::for_each([1,2,3.0], local::accumulator(sum_mix));
 		assert_equal_strict(6.0, sum_mix.value);
 
-		var sum_str = [.value = ""];
+		let sum_str = [.value = ""];
 		std::for_each(["Hello", " ", "World"], local::accumulator(sum_str));
 		assert_equal_strict("Hello World", sum_str.value);
 	}
 
 
 
-	function std_for_each_array_empty() {
-		var sum_int = [.value = 0];
+	fn std_for_each_array_empty() {
+		let sum_int = [.value = 0];
 		std::for_each([], local::accumulator(sum_int));
 		assert_equal_strict(0, sum_int.value);
 	}
 
 
 
-	function std_for_each_tuple() {
-		var sum_int = [.value = 0];
+	fn std_for_each_tuple() {
+		let sum_int = [.value = 0];
 		std::for_each((1,2,3), local::accumulator(sum_int));
 		assert_equal_strict(6, sum_int.value);
 
-		var sum_mix = [.value = 0];
+		let sum_mix = [.value = 0];
 		std::for_each((1,2,3.0), local::accumulator(sum_mix));
 		assert_equal_strict(6.0, sum_mix.value);
 
-		var sum_str = [.value = ""];
+		let sum_str = [.value = ""];
 		std::for_each(("Hello", " ", "World"), local::accumulator(sum_str));
 		assert_equal_strict("Hello World", sum_str.value);
 	}
 
 
 
-	function std_for_each_except() {
+	fn std_for_each_except() {
 		assert_except(lambda() => std::for_each(null, lambda(x) => null));
 		assert_except(lambda() => std::for_each(1, lambda(x) => null));
 	}

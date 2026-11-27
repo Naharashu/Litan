@@ -1,6 +1,6 @@
 namespace sphinx::test {
-	function std_io_read_bool_number() {
-		var in = std::strin("1 0 1");
+	fn std_io_read_bool_number() {
+		let in = std::strin("1 0 1");
 		
 		assert_equal_strict(std::read_bool(in), true);
 		assert_false(std::is_eof(in));
@@ -14,15 +14,15 @@ namespace sphinx::test {
 
 
 	
-	function std_io_read_bool_word() {
+	fn std_io_read_bool_word() {
 		utils::test_read_bool("true false true", [true, false, true], null);
 	}
 
 
 
 
-	function std_io_read_bool_number_invalid() {
-		var in = std::strin("2 33 7");
+	fn std_io_read_bool_number_invalid() {
+		let in = std::strin("2 33 7");
 		
 		assert_equal_strict(std::read_bool(in), null);
 		assert_false(std::is_eof(in));

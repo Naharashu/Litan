@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function sub_numeric() {
+	fn sub_numeric() {
 		test_name("operator: l - r");
 
 		assert_equal(true - true, 0);
@@ -11,7 +11,7 @@ namespace sphinx::test {
 
 
 
-	function sub_except() {
+	fn sub_except() {
 		test_name("operator: l - r except");
 
 		assert_success(lambda => (true) - (true));

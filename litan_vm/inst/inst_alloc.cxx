@@ -11,7 +11,7 @@ namespace ltn::vm::inst {
 	void pushAll(auto & array, VMStack & stack, std::uint64_t size) {
 		if(!size) return;
 		const auto value = stack.pop();
-		pushAll(array, stack, size -1);
+		pushAll(array, stack, size - 1);
 		array.push_back(value);
 	} 
 

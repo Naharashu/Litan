@@ -7,4 +7,5 @@ void print_usage_hint() {
 	std::cout << "    exec  [options...] <bytecode> [args...] : Executes precompiled bytecode\n";
 	std::cout << "    build [options...] <script> <bytecode>  : Compiles script to bytecode\n";
 	std::cout << "    dump  [options...] <script> <assembly>  : Compiles script to assembly for debugging and analysis\n";
+	std::cout << "    --version  : prints version\n";
 }

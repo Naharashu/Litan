@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function std_io_is_eof() {
+	fn std_io_is_eof() {
 		assert_true(std::is_eof(std::strin("")));
 		assert_false(std::is_eof(std::strin("abc")));
 	}

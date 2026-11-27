@@ -1,42 +1,42 @@
 namespace sphinx::test {
-	function std_remove_front_array() {
-		var arr = [0,1,2,3];
+	fn std_remove_front_array() {
+		let arr = [0,1,2,3];
 		std::remove_front(arr);
 		assert_equal_strict(arr, [1,2,3]);
 	}
 
 
 
-	function std_remove_back() {
-		var arr = [0,1,2,3];
+	fn std_remove_back() {
+		let arr = [0,1,2,3];
 		std::remove_back(arr);
 		assert_equal_strict(arr, [0,1,2]);
 	}
 
 
 
-	function std_remove_array() {
-		var arr = [1,2,5,3];
+	fn std_remove_array() {
+		let arr = [1,2,5,3];
 		std::remove(arr, 2);
 		assert_equal_strict(arr, [1,2,3]);
 	}
 
 
 
-	function std_remove_array_out_of_range() {
+	fn std_remove_array_out_of_range() {
 		assert_except(lambda => std::remove([], 2));
 	}
 
 
 
-	function std_remove_string_out_of_range() {
+	fn std_remove_string_out_of_range() {
 		assert_except(lambda => std::remove("", 2));
 	}
 
 
 
-	function std_remove_map() { 
-		var map = std::make_map();
+	fn std_remove_map() { 
+		let map = std::make_map();
 		map[1] = "A";
 		map[2] = "B";
 		map[3] = "C";
@@ -48,7 +48,7 @@ namespace sphinx::test {
 
 
 
-	function std_remove_map_out_of_range() {
+	fn std_remove_map_out_of_range() {
 		assert_success(lambda => std::remove(std::make_map(), 2));
 	}
 }

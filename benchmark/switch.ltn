@@ -1,5 +1,5 @@
-function main() {
-	var clock = std::chrono::clock();
+fn main() {
+	let clock = std::chrono::clock();
 	for(i : std::range(0, 1000000)) {
 		switch(i%3) {
 			case 0 => {};

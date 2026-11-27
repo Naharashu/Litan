@@ -1,29 +1,29 @@
 namespace sphinx::test {
-	function std_sort_ascn() {
-		var array = [3,1,2,4];
+	fn std_sort_ascn() {
+		let array = [3,1,2,4];
 		std::sort_ascn(array);
 		assert_equal_strict(array, [1,2,3,4]);
 	}
 
 
 	
-	function std_sort_ascn_empty() {
-		var array = [];
+	fn std_sort_ascn_empty() {
+		let array = [];
 		std::sort_ascn(array);
 		assert_equal_strict(array, []);
 	}
 
 
 	
-	function std_sort_ascn_duplicates() {
-		var array = [3,1,2,4,4];
+	fn std_sort_ascn_duplicates() {
+		let array = [3,1,2,4,4];
 		std::sort_ascn(array);
 		assert_equal_strict(array, [1,2,3,4,4]);
 	}
 
 
 
-	function std_sort_ascn_except() {
+	fn std_sort_ascn_except() {
 		assert_except(lambda() => std::sort_ascn((1,2)));
 		assert_except(lambda() => std::sort_ascn(null));
 		assert_except(lambda() => std::sort_ascn(1));

@@ -1,20 +1,20 @@
 namespace sphinx::test {
-	function map_size() {
+	fn map_size() {
 		assert_equal_strict([:]->size(), 0);
 		assert_equal_strict([1 : 1, 2 : 2]->size(), 2);
 	}
 
 
 
-	function map_is_empty() {
+	fn map_is_empty() {
 		assert_true([:]->is_empty());
 		assert_false([1 : 1, 2 : 2]->is_empty());
 	}
 
 
 
-	function map_at() {
-		var map = [
+	fn map_at() {
+		let map = [
 			1 : 11,
 			2 : 22,
 			"A" : 33
@@ -27,8 +27,8 @@ namespace sphinx::test {
 
 
 
-	function map_has() {
-		var map = [
+	fn map_has() {
+		let map = [
 			1 : 11,
 			2 : 22,
 			"A" : 33
@@ -41,8 +41,8 @@ namespace sphinx::test {
 
 
 
-	function map_insert() {
-		var map = [:];
+	fn map_insert() {
+		let map = [:];
 		map->insert(1,11);
 		assert_equal_strict(map[1], 11);
 		map->insert(1,111);
@@ -55,13 +55,13 @@ namespace sphinx::test {
 
 
 
-	function map_erase() {
-		var map = [
+	fn map_erase() {
+		let map = [
 			1 : 11,
 			2 : 22,
 			"A" : 33
 		];
-		var map_bak = std::clone(map);
+		let map_bak = std::clone(map);
 		
 		assert_equal_strict(map->erase(""), null);
 		assert_equal_strict(map, map_bak);
@@ -74,8 +74,8 @@ namespace sphinx::test {
 
 
 
-	function map_keys() {
-		var map = [
+	fn map_keys() {
+		let map = [
 			1 : 11,
 			2 : 22,
 			"A" : 33
@@ -85,8 +85,8 @@ namespace sphinx::test {
 
 
 
-	function map_values() {
-		var map = [
+	fn map_values() {
+		let map = [
 			1 : 11,
 			2 : 22,
 			"A" : 33
@@ -96,21 +96,21 @@ namespace sphinx::test {
 
 
 
-	function map_merged() {
-		var map_1 = [
+	fn map_merged() {
+		let map_1 = [
 			1 : 11,
 			2 : 22,
 			3 : 33,
 		];
-		var map_2 = [
+		let map_2 = [
 			2 : 222,
 			3 : 333,
 			4 : 44,
 		];
-		var map_3 = [:];
-		var map_1_2 = map_1->merged(map_2);
-		var map_2_1 = map_2->merged(map_1);
-		var map_3_3 = map_3->merged(map_3);
+		let map_3 = [:];
+		let map_1_2 = map_1->merged(map_2);
+		let map_2_1 = map_2->merged(map_1);
+		let map_3_3 = map_3->merged(map_3);
 
 		assert_equal_strict(map_1_2, [1:11, 2:22, 3:33, 4:44]);
 		assert_equal_strict(map_2_1, [1:11, 2:222, 3:333, 4:44]);

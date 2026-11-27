@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function bitand() {
+	fn bitand() {
 		test_name("operator: l & r");
 
 		assert_equal(0b011 & 0b110, 0b010);
@@ -10,7 +10,7 @@ namespace sphinx::test {
 
 
 
-	function bitand_typename() {
+	fn bitand_typename() {
 		test_name("operator: l & r type");
 
 		assert_type(std::Int, 1 & 1);
@@ -19,7 +19,7 @@ namespace sphinx::test {
 	
 
 
-	function bitand_except() {
+	fn bitand_except() {
 		test_name("operator: l & r except");
 
 		assert_success(lambda => (1) & (1));

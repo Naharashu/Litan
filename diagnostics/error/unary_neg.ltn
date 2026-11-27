@@ -1,1 +1,1 @@
-function main() => -[] // Invalid operands
+fn main() => -[] // Invalid operands

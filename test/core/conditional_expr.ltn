@@ -1,6 +1,6 @@
 namespace sphinx::test {
-	function conditional_expr_case () {
-		var fx = lambda (x) => conditional {
+	fn conditional_expr_case () {
+		let fx = lambda (x) => conditional {
 			case (x == 1) => 11
 			case (x == 2) => 22
 			case (x == 3) => 33
@@ -13,7 +13,7 @@ namespace sphinx::test {
 
 
 
-	function conditional_expr_else() {
+	fn conditional_expr_else() {
 		assert_equal_strict(conditional {
 			case (false) => 1337
 			else         => 42
@@ -24,7 +24,7 @@ namespace sphinx::test {
 
 
 
-	function conditional_expr_else_default() {
+	fn conditional_expr_else_default() {
 		assert_equal_strict(conditional { case(false) => 1 }, null);
 		assert_equal_strict(conditional {  }, null);
 	}

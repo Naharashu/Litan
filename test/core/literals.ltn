@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function literal_typename() {
+	fn literal_typename() {
 		assert_equal(std::typename(null),   "null");
 		assert_equal(std::typename(true),   "bool");
 		assert_equal(std::typename('A'),    "int");
@@ -12,7 +12,7 @@ namespace sphinx::test {
 
 
 
-	function literal_typeid() {
+	fn literal_typeid() {
 		assert_equal(std::typeid(null),                      std::type::nul);
 		assert_equal(std::typeid(true),                      std::type::bool);
 		assert_equal(std::typeid(false),                     std::type::bool);
@@ -32,7 +32,7 @@ namespace sphinx::test {
 
 
 
-	function literal_unicode_2_byte() {
+	fn literal_unicode_2_byte() {
 		assert_equal(std::typename('א'), "int");
 		assert_equal('א', 0x05D0);
 		assert_equal('ʡ', 0x02A1);
@@ -40,14 +40,14 @@ namespace sphinx::test {
 
 
 
-	function literal_unicode_3_byte() {
+	fn literal_unicode_3_byte() {
 		assert_equal(std::typename('ぐ'), "int");
 		assert_equal('ぐ', 0x3050);
 	}
 
 
 
-	function literal_unicode_4_byte() {
+	fn literal_unicode_4_byte() {
 		assert_equal(std::typename('𠀋'), "int");
 		assert_equal('𠀋', 0x2000B);
 	}

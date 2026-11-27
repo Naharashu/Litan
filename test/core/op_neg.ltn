@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function neg_numeric() {
+	fn neg_numeric() {
 		test_name("operator: -x");
 
 		assert_equal(-true, 0-1);
@@ -12,7 +12,7 @@ namespace sphinx::test {
 
 
 
-	function neg_numeric_typename() {
+	fn neg_numeric_typename() {
 		test_name("operator: -x type");
 
 		assert_type(std::Int, -true);
@@ -23,7 +23,7 @@ namespace sphinx::test {
 
 
 
-	function neg_except() {
+	fn neg_except() {
 		test_name("operator: -x except");
 
 		assert_except(lambda =>  -(null));

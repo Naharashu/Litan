@@ -13,8 +13,8 @@
 // 	std::println(f(1, 0, 0));
 // }
 
-function main() {
-	var arr = std::Array.new();
+fn main() {
+	let arr = std::Array.new();
 	arr->push(1);
 	arr->push(2);
 	arr->push(3);

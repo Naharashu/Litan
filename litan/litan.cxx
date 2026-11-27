@@ -28,6 +28,10 @@ int main(int argc, const char** argv) {
 		std::span<const std::string_view> rest_args = args.subspan(1);
 
 		const std::string_view secondary_command = args[0];
+		if (secondary_command == "--version") {
+			std::cout << "Litan 3.0 Beta (Unofficial)\n";
+			return 0;
+		}
 		if (secondary_command == "run") {
 			return run(rest_args);
 		}

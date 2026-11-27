@@ -1,7 +1,7 @@
 namespace sphinx::test {
-	function std_io_read_all() {
-		var str = "abc xyz\nABC XYZ";
-		var in = std::strin(str);
+	fn std_io_read_all() {
+		let str = "abc xyz\nABC XYZ";
+		let in = std::strin(str);
 		assert_equal_strict(std::read_all(in), str);
 
 	}

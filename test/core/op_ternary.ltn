@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function ternary() {
+	fn ternary() {
 		assert_equal(true ? 4 : 3, 4);
 		assert_equal(false ? 4 : 3, 3);
 		assert_equal(true ? true : false, true);
@@ -10,14 +10,14 @@ namespace sphinx::test {
 
 
 
-	function ternary_short_cicuit() {
+	fn ternary_short_cicuit() {
 		true ? pass() : fail();
 		false ? fail() : pass();
 	}
 
 
 
-	function ternary_special_bool() {
+	fn ternary_special_bool() {
 		[ .__bool__ = lambda(self) => true,] ? pass() : fail();
 		[ .__bool__ = lambda(self) => false,] ? fail() : pass();
 	}

@@ -1,30 +1,30 @@
 namespace std {
 	namespace chrono {
-		function make_clock()                
+		fn make_clock()                
 			=> build_in(chrono_clock)
 
 
 			
-		function to_seconds(clock)      
+		fn to_seconds(clock)      
 			=> build_in(chrono_to_seconds)
 
 
 			
-		function to_milliseconds(clock) 
+		fn to_milliseconds(clock) 
 			=> build_in(chrono_to_milliseconds)
 
 			
 
-		function wait(seconds) {
-			var clock = clock();
+		fn wait(seconds) {
+			let clock = clock();
 			return wait(seconds, clock);
 		}
 
 
 
-		function wait(seconds, clock) {
-			var start = to_seconds(clock);
-			var current = start;
+		fn wait(seconds, clock) {
+			let start = to_seconds(clock);
+			let current = start;
 			while(current - start <= seconds) {
 				current = to_seconds(clock);
 			}

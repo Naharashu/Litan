@@ -1,20 +1,20 @@
 namespace sphinx::test {
-	function std_empty_array() {
+	fn std_empty_array() {
 		assert_true(std::empty([]));
 		assert_false(std::empty([1,2,3]));
 	}
 
 
 
-	function std_empty_string() {
+	fn std_empty_string() {
 		assert_true(std::empty(""));
 		assert_false(std::empty("ABC"));
 	}
 
 
 
-	function std_empty_queue() {
-		var q = std::make_queue();
+	fn std_empty_queue() {
+		let q = std::make_queue();
 		assert_true(std::empty(q));
 		std::push(q, 1); 
 		assert_false(std::empty(q));
@@ -22,8 +22,8 @@ namespace sphinx::test {
 
 
 
-	function std_empty_stack() {
-		var s = std::make_stack();
+	fn std_empty_stack() {
+		let s = std::make_stack();
 		assert_true(std::empty(s));
 		std::push(s, 1); 
 		assert_false(std::empty(s));
@@ -31,17 +31,17 @@ namespace sphinx::test {
 
 
 
-	function std_empty_map() {
+	fn std_empty_map() {
 		assert_true(std::empty([:]));
 		assert_false(std::empty([0:1]));
 	}
 
 
 
-	function std_empty_iterator() {
-		var test = lambda(iter) {
-			var size = std::empty(iter);
-			var counter = 0;
+	fn std_empty_iterator() {
+		let test = lambda(iter) {
+			let size = std::empty(iter);
+			let counter = 0;
 			for(elem : iter) {
 				counter = counter + 1;
 			}

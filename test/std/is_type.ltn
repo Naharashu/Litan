@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function std_is_type() {
+	fn std_is_type() {
 		assert_equal(std::is_type(null,            std::type::nul),     true);
 		assert_equal(std::is_type(true,            std::type::bool),    true);
 		assert_equal(std::is_type(null,            std::type::bool),    false);
@@ -19,7 +19,7 @@ namespace sphinx::test {
 
 
 
-	function std_is_ostream() {
+	fn std_is_ostream() {
 		assert_true(std::is_ostream(std::cout()));
 		assert_true(std::is_ostream(std::strout()));
 		assert_false(std::is_ostream(std::strin("")));
@@ -27,7 +27,7 @@ namespace sphinx::test {
 
 
 
-	function std_is_istream() {
+	fn std_is_istream() {
 		assert_true(std::is_istream(std::cin()));
 		assert_true(std::is_istream(std::strin("ABC")));
 	}

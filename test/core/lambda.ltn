@@ -1,17 +1,17 @@
 namespace sphinx::test {
-	function lambda_noary() {
+	fn lambda_noary() {
 		assert_equal((lambda() => 1337)(), 1337);
 	}
 
 
 
-	function lambda_unary() {
+	fn lambda_unary() {
 		assert_equal((lambda(x) => x)(42), 42);
 
 	}
 
 
-	function lambda_args() {
+	fn lambda_args() {
 		assert_equal((lambda(a,b) => a + b)(20, 22), 42);
 		assert_equal((lambda(a,b) => a + b)('A', 1), 'B');
 		assert_equal((lambda(a,b) => a + b)("Hello", "World"), "HelloWorld");
@@ -19,38 +19,38 @@ namespace sphinx::test {
 
 
 
-	function lambda_capture() {
+	fn lambda_capture() {
 		{
-			var a = 1;
-			var b = 2;
-			var c = 2.0;
-			var d = 42.42;
+			let a = 1;
+			let b = 2;
+			let c = 2.0;
+			let d = 42.42;
 			assert_equal((lambda[a, b] => a + b)(), 3);
 			assert_equal((lambda[a, c] => a + c)(), 3.0);
 			assert_equal((lambda[d, c] => d + c)(), 44.42);
 	 	}
 		{
-			var a = "Hello";
-			var b = "World";
+			let a = "Hello";
+			let b = "World";
 			assert_equal((lambda[a, b] => a + b)(), "HelloWorld");
 		}
 		{
-			var a = [1,2,3];
-			var b = [4,5,6];
+			let a = [1,2,3];
+			let b = [4,5,6];
 			assert_equal((lambda[a, b] => a + b)(), [1,2,3,4,5,6]);
 		}
 	}
 
 
 
-	function lambda_mixed() {
-		var a = 1;
-		var b = 2;
-		var c = 2.0;
+	fn lambda_mixed() {
+		let a = 1;
+		let b = 2;
+		let c = 2.0;
 
-		var f1 = lambda[a](x) => x + a;
-		var f2 = lambda[b](x) => x + b;
-		var f3 = lambda[c](x) => x + c;
+		let f1 = lambda[a](x) => x + a;
+		let f2 = lambda[b](x) => x + b;
+		let f3 = lambda[c](x) => x + c;
 
 		assert_equal(f1(1), 2);
 		assert_equal(f2(2), 4);
@@ -59,7 +59,7 @@ namespace sphinx::test {
 
 
 
-	function lambda_typename() {
+	fn lambda_typename() {
 		assert_equal(std::typename(lambda => null), "fxptr");
 	}
 }

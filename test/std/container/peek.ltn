@@ -1,34 +1,34 @@
 namespace sphinx::test {
-	function std_peek_array() {
-		var arr = [1,2,3];
+	fn std_peek_array() {
+		let arr = [1,2,3];
 		assert_equal_strict(std::peek(arr), 3);
 		assert_equal_strict(arr, [1,2,3]);
 	}
 
 
 	
-	function std_peek_array_except() {
+	fn std_peek_array_except() {
 		assert_except(lambda => std::peek([]));
 	}
 
 
 
-	function std_peek_string() {
-		var str = "ABC";
+	fn std_peek_string() {
+		let str = "ABC";
 		assert_equal_strict(std::peek(str), 'C');
 		assert_equal_strict(str, "ABC");
 	}
 
 
 	
-	function std_peek_string_except() {
+	fn std_peek_string_except() {
 		assert_except(lambda => std::peek(""));
 	}
 
 
 
-	function std_peek_stack() {
-		var stc = std::make_stack();
+	fn std_peek_stack() {
+		let stc = std::make_stack();
 		std::push(stc, 1);
 		std::push(stc, 2);
 		std::push(stc, 3);
@@ -39,14 +39,14 @@ namespace sphinx::test {
 
 
 
-	function std_peek_stack_except() {
+	fn std_peek_stack_except() {
 		assert_except(lambda => std::peek(std::make_stack()));
 	}
 
 
 
-	function std_peek_queue() {
-		var que = std::make_queue();
+	fn std_peek_queue() {
+		let que = std::make_queue();
 		std::push(que, 1);
 		std::push(que, 2);
 		std::push(que, 3);
@@ -57,7 +57,7 @@ namespace sphinx::test {
 
 
 
-	function std_peek_queue_except() {
+	fn std_peek_queue_except() {
 		assert_except(lambda => std::peek(std::make_queue()));
 	}
 }

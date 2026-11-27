@@ -1,9 +1,9 @@
-function f(a, b, c) {
+fn f(a, b, c) {
 
 }
 
-function main() {
-	var clock = std::chrono::clock();
+fn main() {
+	let clock = std::chrono::clock();
 	for (i : std::range(0, 5000000)) f(1, 2, 3);
 	std::println(std::str(std::chrono::to_seconds(clock)) + "s");
 }

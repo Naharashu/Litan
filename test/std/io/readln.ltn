@@ -1,6 +1,6 @@
 namespace sphinx::test {
-	function std_io_readln() {
-		var in = std::strin("ABC\nXYZ\nPQR");
+	fn std_io_readln() {
+		let in = std::strin("ABC\nXYZ\nPQR");
 		assert_equal_strict(std::readln(in), "ABC");
 		assert_equal_strict(std::readln(in), "XYZ");
 	}

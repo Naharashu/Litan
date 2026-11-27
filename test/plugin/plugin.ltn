@@ -1,5 +1,5 @@
-var test_plugin;
+let test_plugin;
 
-function load_test_plugin() {
+fn load_test_plugin() {
 	test_plugin = std::load_plugin("./bin/libtest_plugin.so");
 }

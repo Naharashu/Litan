@@ -4,7 +4,7 @@ namespace sphinx::test {
 	def def_str = "ABC";
 	def def_flt = 4.2;
 
-	function define_assigned_init() {
+	fn define_assigned_init() {
 		assert_equal_strict(def_int, 4);
 		assert_equal_strict(def_str, "ABC");
 		assert_equal_strict(def_flt, 4.2);

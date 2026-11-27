@@ -114,5 +114,10 @@ namespace ltn {
 		MEMBER_WRITE,
 		GLOBAL_READ,
 		GLOBAL_WRITE,
+
+		// Extensions
+
+		POP_STORE,
+		PUSH_INT_CONST,
 	};
 }

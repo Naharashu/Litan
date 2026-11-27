@@ -1,6 +1,6 @@
 namespace sphinx::test {
-	function std_contains_array() {
-		var map = [1,2, 3, "A", "B"];
+	fn std_contains_array() {
+		let map = [1,2, 3, "A", "B"];
 		assert_true(std::has(map, 1));
 		assert_true(std::has(map, 2));
 		assert_true(std::has(map, 3));
@@ -10,8 +10,8 @@ namespace sphinx::test {
 
 
 
-	function std_contains_map() {
-		var map = [
+	fn std_contains_map() {
+		let map = [
 			1 : "A",
 			2 : "B",
 			3 : "C",
@@ -24,7 +24,7 @@ namespace sphinx::test {
 
 
 
-	function std_contains_except() {
+	fn std_contains_except() {
 		assert_except(lambda => std::has(1, 1));
 		assert_success(lambda => std::has([], 1));
 		assert_except(lambda => std::has("", 1));

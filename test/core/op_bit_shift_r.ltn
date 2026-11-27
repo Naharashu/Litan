@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function shift_r() {
+	fn shift_r() {
 		test_name("operator: l >> r");
 
 		assert_equal(-1 >> 1, -1);
@@ -9,7 +9,7 @@ namespace sphinx::test {
 
 
 
-	function shift_r_typename() {
+	fn shift_r_typename() {
 		test_name("operator: l >> r type");
 
 		assert_type(std::Int, 1 >> 1);
@@ -17,7 +17,7 @@ namespace sphinx::test {
 
 
 
-	function shift_r_except() {
+	fn shift_r_except() {
 		test_name("operator: l >> r except");
 
 		assert_except(lambda => (4) >> (null));

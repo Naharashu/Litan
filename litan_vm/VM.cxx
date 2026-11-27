@@ -32,7 +32,9 @@ namespace ltn::vm {
 		struct InstTableWrapper{
 			using InstFx = void(*)(VMCore&);
 			constexpr InstTableWrapper() {
-				std::fill(std::begin(array), std::end(array), illegal_instruction);
+				for(auto & entry : array) {
+					entry = illegal_instruction;
+				}
 			}
 			std::array<InstFx, 256> array;
 
@@ -131,6 +133,9 @@ namespace ltn::vm {
 
 		table[OpCode::GLOBAL_READ] = inst::static_read;
 		table[OpCode::GLOBAL_WRITE] = inst::static_write;
+
+		table[OpCode::POP_STORE] = inst::pop_store;
+		table[OpCode::PUSH_INT_CONST] = inst::push_int_const;
 
 		return table.array;
 	});

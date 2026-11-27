@@ -1,22 +1,22 @@
 namespace sphinx::test {
-	function std_str_null() {
+	fn std_str_null() {
 		assert_equal_strict(std::str(null), "null");
 	}
 
 
 
-	function std_str_char() {
+	fn std_str_char() {
 		assert_equal_strict(std::str('X'), "88");
 	}
 
 
-	function std_str_char_unicode() {
+	fn std_str_char_unicode() {
 		assert_equal_strict(std::str('Ä'), "196");
 	}
 
 
 	
-	function std_str_int() {
+	fn std_str_int() {
 		assert_equal_strict(std::str(1), "1");
 		assert_equal_strict(std::str(-1), "-1");
 		assert_equal_strict(std::str(42), "42");
@@ -24,7 +24,7 @@ namespace sphinx::test {
 
 
 
-	function std_str_float() {
+	fn std_str_float() {
 		assert_equal_strict(std::str(1.0), "1");
 		assert_equal_strict(std::str(-1.5), "-1.5");
 		assert_equal_strict(std::str(42.42), "42.42");
@@ -32,9 +32,9 @@ namespace sphinx::test {
 
 
 
-	function std_str_string() {
-		var str1 = "Hello World";
-		var str2 = std::str(str1);
+	fn std_str_string() {
+		let str1 = "Hello World";
+		let str2 = std::str(str1);
 		assert_equal_strict(str1, "Hello World"); // Ensures equality
 	}
 
@@ -42,7 +42,7 @@ namespace sphinx::test {
 
 
 
-	function std_str_array() {
+	fn std_str_array() {
 		assert_equal_strict(std::str([1]), "[1]");
 		assert_equal_strict(std::str([1, 2, 3]), "[1, 2, 3]");
 		assert_equal_strict(std::str([1, 2, [3, 4]]), "[1, 2, [3, 4]]");
@@ -50,16 +50,16 @@ namespace sphinx::test {
 
 
 
-	function std_str_ostream() {
-		var oss = std::strout();
-		var str = "Hello World";
+	fn std_str_ostream() {
+		let oss = std::strout();
+		let str = "Hello World";
 		std::print(oss, str);
 		assert_equal_strict(std::str(oss), str);
 	}
 
 
 
-	function std_str_tuple() {
+	fn std_str_tuple() {
 		assert_equal_strict(std::str((1,)), "(1)");
 		assert_equal_strict(std::str((1, 2, 3)), "(1, 2, 3)");
 		assert_equal_strict(std::str((1, 2, (3, 4))), "(1, 2, (3, 4))");
@@ -67,7 +67,7 @@ namespace sphinx::test {
 
 
 
-	function std_str_map() {
+	fn std_str_map() {
 		assert_equal_strict(std::str([:]), "[:]");
 		assert_equal_strict(std::str(std::make_map()), "[:]");
 		assert_equal_strict(std::str([1 : 2]), "[1 : 2]");
@@ -76,15 +76,15 @@ namespace sphinx::test {
 
 
 
-	function std_str_coroutine() {
-		var c1 = lambda() coroutine {} ();
+	fn std_str_coroutine() {
+		let c1 = lambda() coroutine {} ();
 		assert_equal_strict(std::str(c1), "<coroutine{}>");
 
-		var c2 = lambda(x) coroutine {} (1);
+		let c2 = lambda(x) coroutine {} (1);
 		assert_equal_strict(std::str(c2), "<coroutine{1}>");
 		
-		var c3 = lambda(x) coroutine {
-			var y = 2; yield;
+		let c3 = lambda(x) coroutine {
+			let y = 2; yield;
 		} (1);
 		assert_equal_strict(std::str(c3), "<coroutine{1, null}>");
 		assert_equal_strict(std::str(c3()[0]), "<coroutine{1, 2}>");
@@ -166,7 +166,7 @@ namespace sphinx::test {
 
 
 
-	function std_str_string_nested_array() {
+	fn std_str_string_nested_array() {
 		assert_equal_strict(std::str(["1"]), "[\"1\"]");
 		assert_equal_strict(std::str(["\n"]), "[\"\\n\"]");
 		assert_equal_strict(std::str(["\""]), "[\"\\\"\"]");
@@ -175,7 +175,7 @@ namespace sphinx::test {
 
 
 
-	function std_str_string_nested_tuple() {
+	fn std_str_string_nested_tuple() {
 		assert_equal_strict(std::str(("1",)), "(\"1\")");
 		assert_equal_strict(std::str(("\n",)), "(\"\\n\")");
 		assert_equal_strict(std::str(("\"",)), "(\"\\\"\")");
@@ -184,20 +184,20 @@ namespace sphinx::test {
 
 
 
-	function std_str_string_nested_map() {
-		var map = [
+	fn std_str_string_nested_map() {
+		let map = [
 			"\t" : "\n",
 			"\"" : "\\",
 		];
-		var expected = "[\"\\t\" : \"\\n\", \"\\\"\" : \"\\\\\"]";
+		let expected = "[\"\\t\" : \"\\n\", \"\\\"\" : \"\\\\\"]";
 		assert_equal_strict(std::str(map), expected);
 	}
 
 
 
-	function std_str_string_nested_coroutine() {
-		var (c, r) = lambda() coroutine {
-			var x = "Test";
+	fn std_str_string_nested_coroutine() {
+		let (c, r) = lambda() coroutine {
+			let x = "Test";
 			yield;
 		} ()();
 		assert_equal_strict(std::str(c), "<coroutine{\"Test\"}>");

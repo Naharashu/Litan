@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function nulltest() {
+	fn nulltest() {
 		assert_equal(?null, false);
 		assert_equal(?1,    true);
 		assert_equal(?true, true);
@@ -8,7 +8,7 @@ namespace sphinx::test {
 
 
 
-	function nulltest_typename() {
+	fn nulltest_typename() {
 		assert_equal(std::typename(?null), "bool");
 		assert_equal(std::typename(?1), "bool");
 		assert_equal(std::typename(?true), "bool");

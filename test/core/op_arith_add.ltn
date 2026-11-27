@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function add_numeric() {
+	fn add_numeric() {
 		test_name("operator: l + r");
 
 		assert_equal(true + true, 2);
@@ -14,7 +14,7 @@ namespace sphinx::test {
 
 
 
-	function add_numeric_type() {
+	fn add_numeric_type() {
 		test_name("operator: l + r type");
 
 		assert_type(std::Int, true + true);
@@ -27,7 +27,7 @@ namespace sphinx::test {
 
 
 
-	function add_string() {
+	fn add_string() {
 		test_name("operator: l + r (string + string)");
 
 		assert_equal("Hello " + "World", "Hello World");
@@ -39,7 +39,7 @@ namespace sphinx::test {
 
 
 
-	function add_except() {
+	fn add_except() {
 		test_name("operator: l + r except");
 
 		assert_except(lambda => ("") + ([]));

@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function std_io_read_int() {
+	fn std_io_read_int() {
 		utils::test_read_int("0 1", [0, 1], null);
 		utils::test_read_int("42 1337", [42, 1337], null);
 		utils::test_read_int("-3 -42", [-3, -42], null);
@@ -8,7 +8,7 @@ namespace sphinx::test {
 
 
 
-	function std_io_read_int_invalid() {
+	fn std_io_read_int_invalid() {
 		utils::test_read_int("abc", [null], "abc");
 		utils::test_read_int("1 abc", [1, null], "abc");
 		utils::test_read_int("42hello", [42, null], "hello");

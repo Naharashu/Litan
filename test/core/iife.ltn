@@ -1,28 +1,28 @@
 namespace sphinx::test {
-	function iife_simple() {
+	fn iife_simple() {
 		assert_equal_strict(iife { return 42; }, 42);
 	}
 
 
 
-	function iife_default_return() {
+	fn iife_default_return() {
 		assert_equal_strict(iife{}, null);
 	}
 
 
 
-	function iife_outer_var() {
-		var a = 42;
+	fn iife_outer_var() {
+		let a = 42;
 		assert_equal_strict(iife { return a; }, a);
 	}
 
 
 
-	function iife_nested() {
+	fn iife_nested() {
 		assert_equal_strict(42, iife {
-			var x = 20;
+			let x = 20;
 			return iife {
-				var y = 22;
+				let y = 22;
 				return x + y;
 			};
 		});
@@ -30,10 +30,10 @@ namespace sphinx::test {
 
 
 
-	function iife_scope_no_leak() {
-		var x;
+	fn iife_scope_no_leak() {
+		let x;
 		iife {
-			var x = 42;
+			let x = 42;
 			assert_equal_strict(x, 42);
 		};
 		assert_equal_strict(x, null);
@@ -41,11 +41,11 @@ namespace sphinx::test {
 
 
 
-	function iife_scope_no_hoist() {
-		var x = 1337;
+	fn iife_scope_no_hoist() {
+		let x = 1337;
 		iife {
 			assert_equal_strict(x, 1337);
-			var x;
+			let x;
 			assert_equal_strict(x, null);
 			x = 42;
 			assert_equal_strict(x, 42);
@@ -55,13 +55,13 @@ namespace sphinx::test {
 
 
 
-	function iife_stack_alloc() {
+	fn iife_stack_alloc() {
 		assert_equal_strict(6, iife {
-			var b = 2;
-			var c = 3;
-			var d = 4;
-			var e = 5;
-			var f = 6;
+			let b = 2;
+			let c = 3;
+			let d = 4;
+			let e = 5;
+			let f = 6;
 			return f;
 		});
 	}

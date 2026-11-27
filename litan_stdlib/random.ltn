@@ -1,27 +1,27 @@
 namespace std {
 	namespace random {
-		function mersenne()
+		fn mersenne()
 			=> build_in(random_mersenne_0)
 		
-		function mersenne(seed) const
+		fn mersenne(seed) const
 			=> build_in(random_mersenne_1)
 		
-		function rand(rng)
+		fn rand(rng)
 			=> build_in(random_rand)
 		
-		function rand_int(rng, min, max)   
+		fn rand_int(rng, min, max)   
 			=> build_in(random_rand_int)
 		
-		function rand_float(rng, min, max) 
+		fn rand_float(rng, min, max) 
 			=> build_in(random_rand_float)
 		
-		function split(rng)
+		fn split(rng)
 			=> build_in(random_split)
 
-		function decision(rng, p) 
+		fn decision(rng, p) 
 			=> rand_float(rng, 0, 1) < p
 
-		function rand_element(rng, range)
+		fn rand_element(rng, range)
 			=> range[rand_int(rng, 0, size(range) - 1)]
 	}
 }

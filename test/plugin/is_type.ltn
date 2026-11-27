@@ -1,6 +1,6 @@
 namespace sphinx::test {
-	function plugin_is_null() {
-		var check = test_plugin["is_null"];
+	fn plugin_is_null() {
+		let check = test_plugin["is_null"];
 		assert_true(check(null));
 		
 		assert_false(check(1));
@@ -11,8 +11,8 @@ namespace sphinx::test {
 
 
 
-	function plugin_is_bool() {
-		var check = test_plugin["is_bool"];
+	fn plugin_is_bool() {
+		let check = test_plugin["is_bool"];
 		
 		assert_true(check(true));
 		assert_true(check(false));
@@ -26,8 +26,8 @@ namespace sphinx::test {
 
 
 
-	function plugin_is_int() {
-		var check = test_plugin["is_int"];
+	fn plugin_is_int() {
+		let check = test_plugin["is_int"];
 		assert_true(check(1));
 		assert_true(check(-1));
 
@@ -40,8 +40,8 @@ namespace sphinx::test {
 
 
 
-	function plugin_is_float() {
-		var check = test_plugin["is_float"];
+	fn plugin_is_float() {
+		let check = test_plugin["is_float"];
 		assert_true(check(1.0));
 		assert_true(check(-1.337));
 
@@ -54,8 +54,8 @@ namespace sphinx::test {
 
 
 
-	function plugin_is_array() {
-		var check = test_plugin["is_array"];
+	fn plugin_is_array() {
+		let check = test_plugin["is_array"];
 
 		assert_true(check([1,2,3]));
 		assert_true(check([]));
@@ -70,8 +70,8 @@ namespace sphinx::test {
 
 
 
-	function plugin_is_string() {
-		var check = test_plugin["is_string"];
+	fn plugin_is_string() {
+		let check = test_plugin["is_string"];
 
 		assert_true(check(""));
 		assert_true(check("ABC"));
@@ -89,8 +89,8 @@ namespace sphinx::test {
 
 
 
-	function plugin_is_tuple() {
-		var check = test_plugin["is_tuple"];
+	fn plugin_is_tuple() {
+		let check = test_plugin["is_tuple"];
 
 		assert_true(check(()));
 		assert_true(check((1,)));
@@ -108,8 +108,8 @@ namespace sphinx::test {
 
 
 
-	function plugin_is_map() {
-		var check = test_plugin["is_map"];
+	fn plugin_is_map() {
+		let check = test_plugin["is_map"];
 
 		assert_true(check([:]));
 		assert_true(check([1:1]));

@@ -5,14 +5,14 @@
 #import "import_file.ltn"
 
 namespace sphinx::test {
-	function use_imported_func() {
+	fn use_imported_func() {
 		imported_func();
 		pass();
 	}
 }
 
-function main(args) {
-	var clock = std::chrono::make_clock();
+fn main(args) {
+	let clock = std::chrono::make_clock();
 	load_test_plugin();
 	sphinx::run_tests();
 	std::println(std::str(clock->milliseconds()) + "ms");

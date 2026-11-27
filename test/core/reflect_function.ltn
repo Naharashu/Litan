@@ -1,20 +1,20 @@
 namespace namespace1 {
-	function a() {}
-	function b() const {}
-	function c() extern {}
-	function d() private {}
-	function e() const private extern {}
+	fn a() {}
+	fn b() const {}
+	fn c() extern {}
+	fn d() private {}
+	fn e() const private extern {}
 }
 
 
 
 namespace sphinx::test {
-	function reflect_function_name() {
-		var refl_a = reflect(function namespace1::a);
-		var refl_b = reflect(function namespace1::b);
-		var refl_c = reflect(function namespace1::c);
-		var refl_d = reflect(function namespace1::d);
-		var refl_e = reflect(function namespace1::e);
+	fn reflect_function_name() {
+		let refl_a = reflect(fn namespace1::a);
+		let refl_b = reflect(fn namespace1::b);
+		let refl_c = reflect(fn namespace1::c);
+		let refl_d = reflect(fn namespace1::d);
+		let refl_e = reflect(fn namespace1::e);
 
 		assert_equal_strict(refl_a.name, "a");
 		assert_equal_strict(refl_b.name, "b");
@@ -25,12 +25,12 @@ namespace sphinx::test {
 
 
 	
-	function reflect_function_full_name() {
-		var refl_a = reflect(function namespace1::a);
-		var refl_b = reflect(function namespace1::b);
-		var refl_c = reflect(function namespace1::c);
-		var refl_d = reflect(function namespace1::d);
-		var refl_e = reflect(function namespace1::e);
+	fn reflect_function_full_name() {
+		let refl_a = reflect(fn namespace1::a);
+		let refl_b = reflect(fn namespace1::b);
+		let refl_c = reflect(fn namespace1::c);
+		let refl_d = reflect(fn namespace1::d);
+		let refl_e = reflect(fn namespace1::e);
 
 		assert_equal_strict(refl_a.full_name, "namespace1::a");
 		assert_equal_strict(refl_b.full_name, "namespace1::b");
@@ -41,12 +41,12 @@ namespace sphinx::test {
 
 
 
-	function reflect_function_const() {
-		var refl_a = reflect(function namespace1::a);
-		var refl_b = reflect(function namespace1::b);
-		var refl_c = reflect(function namespace1::c);
-		var refl_d = reflect(function namespace1::d);
-		var refl_e = reflect(function namespace1::e);
+	fn reflect_function_const() {
+		let refl_a = reflect(fn namespace1::a);
+		let refl_b = reflect(fn namespace1::b);
+		let refl_c = reflect(fn namespace1::c);
+		let refl_d = reflect(fn namespace1::d);
+		let refl_e = reflect(fn namespace1::e);
 
 		assert_equal_strict(refl_a.const, false);
 		assert_equal_strict(refl_b.const, true);
@@ -57,12 +57,12 @@ namespace sphinx::test {
 
 
 
-	function reflect_function_extern() {
-		var refl_a = reflect(function namespace1::a);
-		var refl_b = reflect(function namespace1::b);
-		var refl_c = reflect(function namespace1::c);
-		var refl_d = reflect(function namespace1::d);
-		var refl_e = reflect(function namespace1::e);
+	fn reflect_function_extern() {
+		let refl_a = reflect(fn namespace1::a);
+		let refl_b = reflect(fn namespace1::b);
+		let refl_c = reflect(fn namespace1::c);
+		let refl_d = reflect(fn namespace1::d);
+		let refl_e = reflect(fn namespace1::e);
 
 		assert_equal_strict(refl_a.extern, false);
 		assert_equal_strict(refl_b.extern, false);
@@ -73,12 +73,12 @@ namespace sphinx::test {
 
 
 	
-	function reflect_function_private() {
-		var refl_a = reflect(function namespace1::a);
-		var refl_b = reflect(function namespace1::b);
-		var refl_c = reflect(function namespace1::c);
-		var refl_d = reflect(function namespace1::d);
-		var refl_e = reflect(function namespace1::e);
+	fn reflect_function_private() {
+		let refl_a = reflect(fn namespace1::a);
+		let refl_b = reflect(fn namespace1::b);
+		let refl_c = reflect(fn namespace1::c);
+		let refl_d = reflect(fn namespace1::d);
+		let refl_e = reflect(fn namespace1::e);
 
 		assert_equal_strict(refl_a.private, false);
 		assert_equal_strict(refl_b.private, false);

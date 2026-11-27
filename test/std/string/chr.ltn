@@ -1,11 +1,11 @@
 namespace sphinx::test {
-	function std_chr_ascii() {
+	fn std_chr_ascii() {
 		assert_equal_strict("1", std::chr('1'));
 		assert_equal_strict("A", std::chr('A'));
 	}
 
 
-	function std_chr_ascii_escape() {
+	fn std_chr_ascii_escape() {
 		assert_equal_strict("\n", std::chr('\n'));
 		assert_equal_strict("\t", std::chr('\t'));
 		assert_equal_strict("\\", std::chr('\\'));
@@ -15,7 +15,7 @@ namespace sphinx::test {
 
 
 
-	function std_chr_unicode_2_byte() {
+	fn std_chr_unicode_2_byte() {
 		assert_equal_strict("ä", std::chr(0x00E4));
 		assert_equal_strict("Ä", std::chr(0x00C4));
 		assert_equal_strict("ß", std::chr(0x00DF));
@@ -24,19 +24,19 @@ namespace sphinx::test {
 
 
 
-	function std_chr_unicode_3_byte() {
+	fn std_chr_unicode_3_byte() {
 		assert_equal_strict("ヸ", std::chr(0x30F8));
 	}
 
 
 
-	function std_chr_unicode_4_byte() {
+	fn std_chr_unicode_4_byte() {
 		assert_equal_strict("𒀉", std::chr(0x12009));
 	}
 
 
 
-	function std_chr_except_non_int() {
+	fn std_chr_except_non_int() {
 		assert_except(lambda() => std::chr(3.3));
 		assert_except(lambda() => std::chr("ABC"));
 		assert_except(lambda() => std::chr([1]));

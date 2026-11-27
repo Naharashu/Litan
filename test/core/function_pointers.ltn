@@ -1,14 +1,14 @@
 namespace sphinx::test {
 	namespace detail {
-		function fx_ptr_test() => 42
-		function fx_ptr_test(a) => a
+		fn fx_ptr_test() => 42
+		fn fx_ptr_test(a) => a
 	}
 
 
 
-	function fx_ptr() {
-		var fx_ptr1 = &detail::fx_ptr_test();
-		var fx_ptr2 = &detail::fx_ptr_test(_);
+	fn fx_ptr() {
+		let fx_ptr1 = &detail::fx_ptr_test();
+		let fx_ptr2 = &detail::fx_ptr_test(_);
 		assert_equal_strict(fx_ptr1(), 42);
 		assert_equal_strict(fx_ptr2(1337), 1337);
 	}

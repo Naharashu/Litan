@@ -1,11 +1,11 @@
 namespace std {
-	function make_queue() const
+	fn make_queue() const
 		=> build_in(queue)
 
 
 
-	function make_queue(first, other...) {
-		var queue = std::make_queue();
+	fn make_queue(first, other...) {
+		let queue = std::make_queue();
 		std::push(queue, first);
 		for(elem : other) std::push(queue, elem);
 		return queue;
@@ -13,13 +13,13 @@ namespace std {
 
 
 
-	function make_stack() const
+	fn make_stack() const
 		=> build_in(stack)
 
 
 	
-	function make_stack(first, other...) {
-		var stack = std::make_stack();
+	fn make_stack(first, other...) {
+		let stack = std::make_stack();
 		std::push(stack, first);
 		for(elem : other) std::push(stack, elem);
 		return stack;
@@ -27,86 +27,86 @@ namespace std {
 	
 
 
-	function make_map() const 
+	fn make_map() const 
 		=> [:]
 	
 	
 	
-	function make_array() const 
+	fn make_array() const 
 		=> []
 	
 
 
-	function push(container, elem)              
+	fn push(container, elem)              
 		=> build_in(container_push)
 	
 	
 	
-	function pop(container)                     
+	fn pop(container)                     
 		=> build_in(container_pop)
 	
 	
 	
-	function peek(container) const              
+	fn peek(container) const              
 		=> build_in(container_peek)
 	
 	
 	
-	function has(map, key) const           
+	fn has(map, key) const           
 		=> build_in(container_has)
 	
 	
 	
-	function size(collection) const             
+	fn size(collection) const             
 		=> build_in(container_size)
 	
 	
 	
-	function empty(collection) const            
+	fn empty(collection) const            
 		=> build_in(container_empty)
 	
 	
 	
-	function at(collection, i) const            
+	fn at(collection, i) const            
 		=> build_in(container_at)
 	
 	
 	
-	function front(collection) const            
+	fn front(collection) const            
 		=> build_in(container_front)
 	
 	
 	
-	function back(collection) const             
+	fn back(collection) const             
 		=> build_in(container_back)
 	
 	
 	
-	function insert_back(collection, element)   
+	fn insert_back(collection, element)   
 		=> build_in(container_insert_back)
 	
 	
 	
-	function insert_front(collection, element)  
+	fn insert_front(collection, element)  
 		=> build_in(container_insert_front)
 	
 	
 	
-	function insert(collection, index, element) 
+	fn insert(collection, index, element) 
 		=> build_in(container_insert)
 	
 	
 	
-	function remove_back(collection)            
+	fn remove_back(collection)            
 		=> build_in(container_remove_back)
 	
 	
 	
-	function remove_front(collection)           
+	fn remove_front(collection)           
 		=> build_in(container_remove_front)
 	
 	
 	
-	function remove(collection, index)          
+	fn remove(collection, index)          
 		=> build_in(container_remove)
 }

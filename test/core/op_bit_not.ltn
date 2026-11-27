@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function bitnot_value() {
+	fn bitnot_value() {
 		test_name("operator: ~x");
 
 		assert_equal(~0, -1);
@@ -9,7 +9,7 @@ namespace sphinx::test {
 
 
 
-	function bitnot_typename() {
+	fn bitnot_typename() {
 		test_name("operator: ~x type");
 
 		assert_type(std::Int, ~1);
@@ -19,7 +19,7 @@ namespace sphinx::test {
 
 
 
-	function bitnot_except() {
+	fn bitnot_except() {
 		test_name("operator: ~x except");
 
 		assert_success(lambda => ~(true));

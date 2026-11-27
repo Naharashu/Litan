@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function std_pi() {
+	fn std_pi() {
 		assert_true(std::pi >= 3.14);
 		assert_true(std::pi < 3.15);
 	}

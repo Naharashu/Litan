@@ -25,105 +25,105 @@ namespace std {
 			APPEND : 1;
 		}
 		
-		function set_fg_color(stream, color) => build_in(io_fg_color)
-		function set_bg_color(stream, color) => build_in(io_bg_color)
-		function reset_color(stream)         => build_in(io_reset_color)
-		function close(stream)               => build_in(io_close)
+		fn set_fg_color(stream, color) => build_in(io_fg_color)
+		fn set_bg_color(stream, color) => build_in(io_bg_color)
+		fn reset_color(stream)         => build_in(io_reset_color)
+		fn close(stream)               => build_in(io_close)
 
-		function set_fg_color(color)         => set_fg_color(std::cout(), color)
-		function set_bg_color(color)         => set_bg_color(std::cout(), color)
-		function reset_color()               => reset_color(std::cout())
+		fn set_fg_color(color)         => set_fg_color(std::cout(), color)
+		fn set_bg_color(color)         => set_bg_color(std::cout(), color)
+		fn reset_color()               => reset_color(std::cout())
 	}
 
 
 
-	function cout() 
+	fn cout() 
 	 	=> build_in(io_cout)
 	
-	function fout(path, open_mode)
+	fn fout(path, open_mode)
 		=> build_in(io_fout)
 	
-	function strout() 
+	fn strout() 
 		=> build_in(io_strout)
 
-	function fout(path)
+	fn fout(path)
 		=> fout(path, io::open_mode::OVERRIDE)
 
 
 
-	function cin()
+	fn cin()
 		=> build_in(io_cin)
 
-	function fin(path)
+	fn fin(path)
 		=> build_in(io_fin)
 
-	function strin(str)
+	fn strin(str)
 		=> build_in(io_strin)
 
 
 	
-	function print(stream, value) 
+	fn print(stream, value) 
 		=> build_in(io_print)
 	
-	function read(stream)
+	fn read(stream)
 		=> build_in(io_read)
 
-	function read_str(stream)
+	fn read_str(stream)
 		=> build_in(io_read_str)
 
-	function readln(stream)
+	fn readln(stream)
 		=> build_in(io_readln)
 
-	function read_bool(stream)
+	fn read_bool(stream)
 		=> build_in(io_read_bool)
 
-	function read_char(stream)
+	fn read_char(stream)
 		=> build_in(io_read_char)
 
-	function read_int(stream)
+	fn read_int(stream)
 		=> build_in(io_read_int)
 
-	function read_float(stream)
+	fn read_float(stream)
 		=> build_in(io_read_float)
 
-	function read_all(stream)
+	fn read_all(stream)
 		=> build_in(io_read_all)
 
 
 	
-	function is_eof(stream) const => build_in(io_is_eof)
+	fn is_eof(stream) const => build_in(io_is_eof)
 
-	function print(value) => print(cout(), value)
+	fn print(value) => print(cout(), value)
 
-	function println(stream, value) {
+	fn println(stream, value) {
 		print(stream, value);
 		print(stream, "\n");
 	}
 
-	function println(value) {
-		var stream = cout();
+	fn println(value) {
+		let stream = cout();
 		print(stream, value);
 		print(stream, "\n");
 	}
 
-	function read() 
+	fn read() 
 		=> read(cin())
 	
-	function read_str()
+	fn read_str()
 		=> read(cin())
 	
-	function readln()
+	fn readln()
 		=> readln(cin())
 	
-	function read_bool()  
+	fn read_bool()  
 		=> read_bool(cin())
 
-	function read_char()  
+	fn read_char()  
 		=> read_char(cin())
 	
-	function read_int()   
+	fn read_int()   
 		=> read_int(cin())
 	
-	function read_float() 
+	fn read_float() 
 		=> read_float(cin())
 }

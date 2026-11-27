@@ -1,7 +1,7 @@
 namespace sphinx::test {
-	function s_bind_var() {
+	fn s_bind_var() {
 		test_name("Structured binding: Simple case");
-		var (i, b, f, s, t) = (1, true, 42.42, "xyz", (1, 0));
+		let (i, b, f, s, t) = (1, true, 42.42, "xyz", (1, 0));
 		assert_equal_strict(i, 1);
 		assert_equal_strict(b, true);
 		assert_equal_strict(f, 42.42);
@@ -11,9 +11,9 @@ namespace sphinx::test {
 
 
 
-	function s_bind_var_ignore_extra() {
+	fn s_bind_var_ignore_extra() {
 		test_name("Structured binding: Ignore extra elements");
-		var (i, b, f, s) = (1, true, 42.42, "xyz", null);
+		let (i, b, f, s) = (1, true, 42.42, "xyz", null);
 		assert_equal_strict(i, 1);
 		assert_equal_strict(b, true);
 		assert_equal_strict(f, 42.42);
@@ -22,9 +22,9 @@ namespace sphinx::test {
 
 
 
-	function s_bind_var_multilevel() {
+	fn s_bind_var_multilevel() {
 		test_name("Structured binding: Multilevel");
-		var (i, b, (f, s)) = (1, true, (42.42, "xyz"));
+		let (i, b, (f, s)) = (1, true, (42.42, "xyz"));
 		assert_equal_strict(i, 1);
 		assert_equal_strict(b, true);
 		assert_equal_strict(f, 42.42);
@@ -33,9 +33,9 @@ namespace sphinx::test {
 
 
 
-	function s_bind_var_ignore_extra_multilevel() {
+	fn s_bind_var_ignore_extra_multilevel() {
 		test_name("Structured binding: Multilevel / Ignore extra elements");
-		var (i, b, (f, s), n) = (1, true, (42.42, "xyz", null), null, null);
+		let (i, b, (f, s), n) = (1, true, (42.42, "xyz", null), null, null);
 		assert_equal_strict(i, 1);
 		assert_equal_strict(b, true);
 		assert_equal_strict(f, 42.42);

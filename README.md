@@ -1,6 +1,6 @@
-# Litan
+# Litan3
 
-Litan is a dynamically typed programming language with a C-like syntax.
+Litan3 is a dynamically typed programming language with a C-like syntax. Litan3 is fork of Litan 2.2 language by SeraKatha.
 
 ## Hello World
 

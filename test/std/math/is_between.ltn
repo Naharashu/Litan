@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function std_is_between() {
+	fn std_is_between() {
 		assert_equal_strict(std::is_between(0.0, -2.0, 2.0), true);
 		assert_equal_strict(std::is_between(-4.0, -2.0, 2.0), false);
 		assert_equal_strict(std::is_between(4.0, -2.0, 2.0), false);

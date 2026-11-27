@@ -204,6 +204,9 @@ namespace ltn::c::inst {
 	Inst global_read(std::uint64_t id);
 	Inst global_write(std::uint64_t id);
 
+	Inst pop_store(std::uint64_t address);
+	Inst push_int_const(std::int64_t val);
+
 	struct Program {
 		std::vector<Inst> instructions;
 		LinkInfo link_info;

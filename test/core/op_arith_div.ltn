@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function div_numeric() {
+	fn div_numeric() {
 		test_name("operator: l / r");
 
 		assert_equal(true / 1, 1);
@@ -13,7 +13,7 @@ namespace sphinx::test {
 
 
 
-	function div_except() {
+	fn div_except() {
 		test_name("operator: l / r except");
 
 		assert_success(lambda => (1) / (2));

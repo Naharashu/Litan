@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function std_io_read_float() {
+	fn std_io_read_float() {
 		utils::test_read_float("0 1", [0.0, 1.0], null);
 		utils::test_read_float("42 1337", [42.0, 1337.0], null);
 		utils::test_read_float("42.42 13.37", [42.42, 13.37], null);
@@ -10,7 +10,7 @@ namespace sphinx::test {
 
 
 
-	function std_io_read_float_invalid() {
+	fn std_io_read_float_invalid() {
 		utils::test_read_float("abc", [null], "abc");
 		utils::test_read_float("1 abc", [1.0, null], "abc");
 		utils::test_read_float("42hello", [42.0, null], "hello");

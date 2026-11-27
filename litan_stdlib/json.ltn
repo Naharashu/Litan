@@ -1,4 +1,4 @@
 namespace std::json {
-	function parse(string) const => build_in(json_parse)
-	function print(json)   const => build_in(json_print)
+	fn parse(string) const => build_in(json_parse)
+	fn print(json)   const => build_in(json_print)
 } 

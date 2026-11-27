@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function pow_numeric() {
+	fn pow_numeric() {
 		test_name("operator: l ** r");
 
 		assert_equal(true ** false, 1);
@@ -12,7 +12,7 @@ namespace sphinx::test {
 
 
 
-	function pow_numeric_typename() {
+	fn pow_numeric_typename() {
 		test_name("operator: l ** r type");
 
 		assert_type(std::Int, true ** true);
@@ -24,7 +24,7 @@ namespace sphinx::test {
 
 
 
-	function pow_except() {
+	fn pow_except() {
 		test_name("operator: l ** r except");
 
 		assert_success(lambda => (4) ** (4));

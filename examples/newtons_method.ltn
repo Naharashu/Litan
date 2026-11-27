@@ -3,9 +3,9 @@
 
 
 
-function newton(name, f, d, iterations, start) {
+fn newton(name, f, d, iterations, start) {
 	std::println(name);
-	var x = start;
+	let x = start;
 	std::println("  0) " + std::str(x));
 	for(i : std::range(0, iterations)) {
 		x = x - f(x) / d(x);
@@ -15,22 +15,22 @@ function newton(name, f, d, iterations, start) {
 
 
 
-function quadratic(x) => x**2
-function d_quadratic(x)  => 2*x
+fn quadratic(x) => x**2
+fn d_quadratic(x)  => 2*x
 
 
 
-function cubic(x) => x**3
-function d_cubic(x) => 3*x**2
+fn cubic(x) => x**3
+fn d_cubic(x) => 3*x**2
 
 
 
-function sine(x) => std::sin(x)
-function d_sine(x) => std::cos(x)
+fn sine(x) => std::sin(x)
+fn d_sine(x) => std::cos(x)
 
 
 
-function main() {
+fn main() {
 	newton("Quadratic [1 -> 0]", &quadratic(_), &d_quadratic(_), 10, 1.0);
 	newton("Quadratic [1 -> 0]", &quadratic(_), &d_quadratic(_), 10, -1.0);
 	newton("Cubic [1 -> 0]",     &cubic(_),     &d_cubic(_),     10, 1.0);

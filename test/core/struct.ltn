@@ -1,13 +1,13 @@
 namespace sphinx::test {
-	function struct_unknow_member() {
-		var s = std::make_struct();
+	fn struct_unknow_member() {
+		let s = std::make_struct();
 		assert_equal_strict(s.a, null);
 	}
 
 
 
-	function struct_manual() {
-		var s = std::make_struct();
+	fn struct_manual() {
+		let s = std::make_struct();
 		s.a = 1;
 		s.b = 2.0;
 		assert_equal_strict(s.a, 1);
@@ -16,8 +16,8 @@ namespace sphinx::test {
 
 
 
-	function struct_init() {
-		var s = [
+	fn struct_init() {
+		let s = [
 			.a = 1,
 			.b = 2.0,
 			.c = [
@@ -35,7 +35,7 @@ namespace sphinx::test {
 
 
 
-	function struct_init_empty() {
-		var s = [.];
+	fn struct_init_empty() {
+		let s = [.];
 	}
 }

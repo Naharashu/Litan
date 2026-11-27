@@ -530,4 +530,19 @@ namespace ltn::c::inst {
 			.value = id,
 		};
 	}
+	Inst pop_store(std::uint64_t address) {
+		return InstUint64{
+			.name = "pop_store",
+			.opcode = OpCode::POP_STORE,
+			.value = address,
+		};
+	}
+
+	Inst push_int_const(std::int64_t value) {
+		return InstInt64{
+			.name = "push_int_const",
+			.opcode = OpCode::PUSH_INT_CONST,
+			.value = value,
+		};
+	}
 }

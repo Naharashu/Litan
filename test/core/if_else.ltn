@@ -1,6 +1,6 @@
 namespace sphinx::test {
-    function if_else() {
-        var if_else = lambda (condition) {
+    fn if_else() {
+        let if_else = lambda (condition) {
 			if(condition) return true;
 			else return false;
 		};
@@ -18,12 +18,12 @@ namespace sphinx::test {
 
 
 
-	function if_else_scope() {
-		var b = true;
-		var x = 1337;
+	fn if_else_scope() {
+		let b = true;
+		let x = 1337;
 		if(b) {
 			assert_equal_strict(x, 1337);
-			var x = 0;
+			let x = 0;
 			assert_equal_strict(x, 0);
 			x = 42;
 			assert_equal_strict(x, 42);
@@ -33,7 +33,7 @@ namespace sphinx::test {
 		if(!b) {}
 		else {
 			assert_equal_strict(x, 1337);
-			var x = 0;
+			let x = 0;
 			assert_equal_strict(x, 0);
 			x = 42;
 			assert_equal_strict(x, 42);
@@ -43,7 +43,7 @@ namespace sphinx::test {
 
 
 
-	function if_else_special_bool() {
+	fn if_else_special_bool() {
 		if([ .__bool__ = lambda(self) => true ]) pass();
 		else fail();
 

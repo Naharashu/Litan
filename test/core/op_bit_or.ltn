@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function bitor() {
+	fn bitor() {
 		test_name("operator: l | r");
 
 		assert_equal(0b011 | 0b110, 0b111);
@@ -10,7 +10,7 @@ namespace sphinx::test {
 
 
 
-	function bitor_typename() {
+	fn bitor_typename() {
 		test_name("operator: l | r type");
 
 		assert_type(std::Int, 1 | 1);
@@ -19,7 +19,7 @@ namespace sphinx::test {
 	
 
 
-	function bitor_except() {
+	fn bitor_except() {
 		test_name("operator: l | r except");
 
 		assert_success(lambda => (1) | (1));

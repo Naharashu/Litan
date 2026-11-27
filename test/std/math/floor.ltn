@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function std_floor() {
+	fn std_floor() {
 		assert_equal_strict(std::floor(true), 1);
 		assert_equal_strict(std::floor('A'), 65);
 		assert_equal_strict(std::floor(3), 3);

@@ -1,39 +1,39 @@
 namespace sphinx::test {
 	namespace utils {
-		function impl_insert_all(insertion, base, elems) {
+		fn impl_insert_all(insertion, base, elems) {
 			for(e : elems) insertion(base, e);
 			return base;
 		}
 
-		function insert_front_all(base, elems) 
+		fn insert_front_all(base, elems) 
 			=> impl_insert_all(&std::insert_front(_,_),base, elems)
 
-		function insert_back_all(base, elems) 
+		fn insert_back_all(base, elems) 
 			=> impl_insert_all(&std::insert_back(_,_),base, elems)
 
-		function insert_all(base, elems)
+		fn insert_all(base, elems)
 			=> impl_insert_all(
 				lambda(base, e) {
-					var (i, v) = e;
+					let (i, v) = e;
 					std::insert(base, i, v);
 				}, base, elems)
 	}
 
 
 
-	function std_insert_front_array() {
+	fn std_insert_front_array() {
 		assert_equal_strict(utils::insert_front_all([], [3,2,1]), [1,2,3]);
 	}
 
 
 
-	function std_insert_back_array() {
+	fn std_insert_back_array() {
 		assert_equal_strict(utils::insert_back_all([], [1,2,3]), [1,2,3]);
 	}
 
 
 
-	function std_insert_array() {
+	fn std_insert_array() {
 		assert_equal_strict(
 			utils::insert_all([], [(0, 3), (0, 1), (1, 2), (3, 4)]),
 			[1, 2, 3, 4]
@@ -42,9 +42,9 @@ namespace sphinx::test {
 
 
 
-	function std_insert_array_out_of_range() {
+	fn std_insert_array_out_of_range() {
 		assert_except(lambda {
-			var arr = [];
+			let arr = [];
 			std::insert(arr, 1, 42);
 			assert_equal_strict(arr, [1,2,3]);
 		});
@@ -52,8 +52,8 @@ namespace sphinx::test {
 
 
 
-	function std_insert_map() { 
-		var map = utils::insert_all(std::make_map(), [
+	fn std_insert_map() { 
+		let map = utils::insert_all(std::make_map(), [
 			(1, "A"),
 			(2, "B"),
 			(3, "C"),

@@ -1,5 +1,6 @@
 #include "instructions.hxx"
 #include "litan_vm/utils/type_check.hxx"
+#include <cstdint>
 #include <iostream>
 #include <string>
 #include "stdxx/casting.hxx"
@@ -56,5 +57,14 @@ namespace ltn::vm::inst {
 
 	void newi_const_2(VMCore & core) {
 		core.stack.push(value::integer(2));
+	}
+
+	void push_int_const(VMCore& core) {
+		std::uint64_t raw = 0;
+		for(int i = 0; i < 8; ++i) {
+        	raw = (raw << 8) | core.fetch_byte();
+    	}
+		core.stack.push(value::integer(
+        static_cast<std::int64_t>(raw)));
 	}
 }

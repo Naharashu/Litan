@@ -1,6 +1,6 @@
 namespace sphinx::test {
-	function invoke_member() {
-		var obj = [
+	fn invoke_member() {
+		let obj = [
 			.x = 42,
 			.f = lambda (self) => self.x,
 			.g = lambda (self, arg) => self.x + arg,

@@ -1,80 +1,80 @@
 namespace sphinx::test {
-	function var_derfault() {
+	fn var_derfault() {
 		test_name("var local (default)");
 		
-		var x;
+		let x;
 		assert_equal_strict(x, null);
 		assert_type(std::Null, x);
 	}
 
 
 
-	function var_null() {
+	fn var_null() {
 		test_name("var local (null)");
 		
-		var x = null;
+		let x = null;
 		assert_equal_strict(x, null);
 		assert_type(std::Null, x);
 	}
 
 
 
-	function var_bool() {
+	fn var_bool() {
 		test_name("var local (bool)");
 
-		var x = true;
+		let x = true;
 		assert_equal_strict(x, true);
 		assert_type(std::Bool, x);
 	}
 
 
 
-	function var_int() {
+	fn var_int() {
 		test_name("var local (int)");
 
-		var x = 0;
+		let x = 0;
 		assert_equal_strict(x, 0);
 		assert_type(std::Int, x);
 	}
 
 
 	
-	function var_float() {
+	fn var_float() {
 		test_name("var local (float)");
 
-		var x =  0.0;
+		let x =  0.0;
 		assert_equal_strict(x, 0.0);
 		assert_type(std::Float, x);
 	}
 
 
 
-	function var_string() {
+	fn var_string() {
 		test_name("var local (string)");
 
-		var x = "";
+		let x = "";
 		assert_equal_strict(x, "");
 		assert_type(std::String, x);
 	}
 
 
 
-	function var_array() {
+	fn var_array() {
 		test_name("var local (array)");
 
-		var x = [1,2,3];
+		let x = [1,2,3];
 		assert_equal_strict(x, [1,2,3]);
 		assert_type(std::Array, x);
 	}
 
 
 
-	function var_indexing() {
-		var a = 1;
-		var b = 2;
-		var c = 3;
-		var d = 4;
-		var e = 5;
+	fn var_indexing() {
+		let a = 1;
+		let b = 2;
+		let c = 3;
+		let d = 4;
+		let e = 5;
 		assert_equal_strict(a, 1);
 		assert_equal_strict(b, 2);
 		assert_equal_strict(c, 3);

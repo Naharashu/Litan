@@ -1,37 +1,37 @@
 namespace sphinx::test {
-	var g;
+	let g;
 
-	function new_local_default() {
-		var x;
+	fn new_local_default() {
+		let x;
 		assert_equal_strict(x, null);
 	}
 
-	function new_local() {
-		var x = 42;
+	fn new_local() {
+		let x = 42;
 		assert_equal_strict(x, 42);
 	}
 
-	function assign_local() {
-		var x = 4;
+	fn assign_local() {
+		let x = 4;
 		x = 42;
 		assert_equal_strict(x, 42);
 	}
 
-	function assign_index() {
-		var x = [0,0,0];
+	fn assign_index() {
+		let x = [0,0,0];
 		x[0] = 1;
 		x[1] = 2;
 		x[2] = 3;
 		assert_equal_strict(x, [1,2,3]);
 	}
 
-	function assign_member() {
-		var x = std::make_struct();
+	fn assign_member() {
+		let x = std::make_struct();
 		x.a = 42;
 		assert_equal_strict(x.a, 42);
 	}
 
-	function assign_global() {
+	fn assign_global() {
 		g = 42;
 		assert_equal_strict(g, 42);
 	}

@@ -1,8 +1,8 @@
-function main() {
-	var clock = std::chrono::clock();
-	var x = 42;
+fn main() {
+	let clock = std::chrono::clock();
+	let x = 42;
 	for (i : std::range(0, 10000000)) {
-		var y = x;
+		let y = x;
 	}
 	std::println(std::str(std::chrono::to_seconds(clock)) + "s");
 }

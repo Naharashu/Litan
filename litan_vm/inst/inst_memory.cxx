@@ -49,4 +49,9 @@ namespace ltn::vm::inst {
 	void store_1(VMCore & core) { core.stack.write(1, core.stack.pop()); }
 	void store_2(VMCore & core) { core.stack.write(2, core.stack.pop()); }
 	void store_3(VMCore & core) { core.stack.write(3, core.stack.pop()); }
+
+	void pop_store(VMCore& core) {
+		const auto address = core.fetch_uint();
+		core.stack.write(address, core.stack.pop());
+	}
 }

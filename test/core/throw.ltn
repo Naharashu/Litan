@@ -1,7 +1,7 @@
 namespace sphinx::test {
-	function thr0w() {
-		var throws = lambda(e) { throw e; };
-		var succeeds = lambda() {};
+	fn thr0w() {
+		let throws = lambda(e) { throw e; };
+		let succeeds = lambda() {};
 
 		assert_except(lambda [throws] => throws("Hello"));
 		assert_success(succeeds);

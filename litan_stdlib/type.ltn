@@ -22,25 +22,25 @@ namespace std {
 
 
 
-	function make_struct() const => [.]
-	function typeid(value) const  => build_in(type_typeid)
-	function clone(ref) const     => build_in(type_clone)
+	fn make_struct() const => [.]
+	fn typeid(value) const  => build_in(type_typeid)
+	fn clone(ref) const     => build_in(type_clone)
 
 
 
-	function pair(first, second) => [ 
+	fn pair(first, second) => [ 
 		.first = first,
 		.second = second,
 	]
 
 
-	function mono(value) => [ 
+	fn mono(value) => [ 
 		.value = value,
 	]
 
 
 
-	function typename(x) const => switch(std::typeid(x)) {
+	fn typename(x) const => switch(std::typeid(x)) {
 		case std::type::nul       => "null"
 		case std::type::bool      => "bool"
 		case std::type::int       => "int"		
@@ -63,104 +63,104 @@ namespace std {
 
 
 
-	function null_v() const => null
+	fn null_v() const => null
 
 
 
-	function is_type(value, type) const
+	fn is_type(value, type) const
 		=> typeid(value) == type
 
 
 
-	function is_null(value) const   => is(Null, value)
-	function is_bool(value) const   => is(Bool, value)
-	function is_int(value) const    => is(Int, value)
-	function is_float(value) const  => is(Float, value)
-	function is_array(value) const  => is(Array, value)
-	function is_string(value) const => is(String, value)
+	fn is_null(value) const   => is(Null, value)
+	fn is_bool(value) const   => is(Bool, value)
+	fn is_int(value) const    => is(Int, value)
+	fn is_float(value) const  => is(Float, value)
+	fn is_array(value) const  => is(Array, value)
+	fn is_string(value) const => is(String, value)
 
-	function is_integral(value) const 
+	fn is_integral(value) const 
 		=> is_bool(value)
 		|| is_char(value)
 		|| is_int(value)
 
-	function is_numeric(value) const 
+	fn is_numeric(value) const 
 		=> is_integral(value)
 		|| is_float(value)
 
 
-	function is_istream(value) const 
+	fn is_istream(value) const 
 		=> is_type(value, type::istream)
 	
-	function is_ostream(value) const 
+	fn is_ostream(value) const 
 		=> is_type(value, type::ostream)
 
 	
 	
-	function is_fxptr(value) const 
+	fn is_fxptr(value) const 
 		=> is_type(value, type::fxptr)
 	
-	function is_external(value) const
+	fn is_external(value) const
 		=> is_type(value, type::external)
 	
-	function is_functional(value) const 
+	fn is_functional(value) const 
 		=> is_fxptr(value) 
 		|| is_external(value)
 	
 	
 	
-	function is_clock(value) const
+	fn is_clock(value) const
 		=> is_type(value, type::clock)
 	
-	function is_struct(value) const
+	fn is_struct(value) const
 		=> is_type(value, type::struct)
 	
-	function is_range(value) const
+	fn is_range(value) const
 		=> is_type(value, type::range)
 
 
 
-	function is_queue(value) const
+	fn is_queue(value) const
 		=> is_type(value, type::queue)
 
-	function is_stack(value) const
+	fn is_stack(value) const
 		=> is_type(value, type::stack)
 
-	function is_map(value) const
+	fn is_map(value) const
 		=> is_type(value, type::map)
 
 
 
-	function is_rng(value) const
+	fn is_rng(value) const
 		=> is_type(value, type::rng)
 
 
 
-	function is(type, value) const => build_in(type_is)
-	function cast(type, value) const => build_in(type_cast)
+	fn is(type, value) const => build_in(type_is)
+	fn cast(type, value) const => build_in(type_cast)
 
 
-	function is_unary_fx(fx) const
+	fn is_unary_fx(fx) const
 		=> std::is(Function, fx) && fx->arity() == 1 && !fx->is_variadic()
 	
-	function is_binary_fx(fx) const
+	fn is_binary_fx(fx) const
 		=> std::is(Function, fx) && fx->arity() == 2 && !fx->is_variadic()
 
-	function has_special_add(obj) const => is_binary_fx(obj.__add__)
-	function has_special_sub(obj) const => is_binary_fx(obj.__sub__)
-	function has_special_mlt(obj) const => is_binary_fx(obj.__mlt__)
-	function has_special_div(obj) const => is_binary_fx(obj.__div__)
-	function has_special_mod(obj) const => is_binary_fx(obj.__mod__)
-	function has_special_pow(obj) const => is_binary_fx(obj.__pow__)
-	function has_special_str(obj) const => is_unary_fx(obj.__str__)
-	function has_special_cmp(obj) const => is_binary_fx(obj.__cmp__)
-	function has_special_bool(obj) const => is_unary_fx(obj.__bool__)
+	fn has_special_add(obj) const => is_binary_fx(obj.__add__)
+	fn has_special_sub(obj) const => is_binary_fx(obj.__sub__)
+	fn has_special_mlt(obj) const => is_binary_fx(obj.__mlt__)
+	fn has_special_div(obj) const => is_binary_fx(obj.__div__)
+	fn has_special_mod(obj) const => is_binary_fx(obj.__mod__)
+	fn has_special_pow(obj) const => is_binary_fx(obj.__pow__)
+	fn has_special_str(obj) const => is_unary_fx(obj.__str__)
+	fn has_special_cmp(obj) const => is_binary_fx(obj.__cmp__)
+	fn has_special_bool(obj) const => is_unary_fx(obj.__bool__)
 
 
 
-	function match_type(value, cases, default_case) {
+	fn match_type(value, cases, default_case) {
 		for(pair : cases) {
-			var (type, fx) = pair;
+			let (type, fx) = pair;
 			if(std::is(type, value)) {
 				return fx(value);
 			} 
@@ -170,11 +170,11 @@ namespace std {
 
 
 
-	function match_type(value, cases)
+	fn match_type(value, cases)
 		=> match_type(value, cases, lambda (x) { throw "Cannot match type"; })
 	
 	
-	function load_plugin(path) const => build_in(load_plugin)
+	fn load_plugin(path) const => build_in(load_plugin)
 
 	// Will be set a runtime by the VM
 	def Null = __type;

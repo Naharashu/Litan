@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function mod_numeric() {
+	fn mod_numeric() {
 		test_name("operator: l % r");
 
 		assert_equal(true % true, 0);
@@ -16,7 +16,7 @@ namespace sphinx::test {
 
 
 
-	function mod_except() {
+	fn mod_except() {
 		test_name("operator: l % r except");
 
 		assert_success(lambda => (true) % (true));

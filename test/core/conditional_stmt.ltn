@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function conditional_stmt_case () {
+	fn conditional_stmt_case () {
 		conditional {
 			case (false) => fail();
 			case (true)  => pass();
@@ -21,7 +21,7 @@ namespace sphinx::test {
 
 
 
-	function conditional_stmt_else() {
+	fn conditional_stmt_else() {
 		conditional {
 			case (false) => fail();
 			else         => pass();
@@ -34,7 +34,7 @@ namespace sphinx::test {
 
 
 
-	function conditional_stmt_else_default() {
+	fn conditional_stmt_else_default() {
 		conditional { 
 			case(false) => fail();
 		}

@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function std_round() {
+	fn std_round() {
 		assert_equal_strict(std::round(true), 1);
 		assert_equal_strict(std::round('A'), 65);
 		assert_equal_strict(std::round(3), 3);

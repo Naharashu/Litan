@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function elvis() {
+	fn elvis() {
 		assert_equal(true ?: 1, true);
 		assert_equal(false ?: 1, 1);
 		assert_equal(-1 ?: 1, -1);
@@ -14,9 +14,9 @@ namespace sphinx::test {
 
 
 
-	function elvis_short_circuit() {
-		var test_short = lambda(a) {
-			var second = std::mono(false);
+	fn elvis_short_circuit() {
+		let test_short = lambda(a) {
+			let second = std::mono(false);
 			a ?: iife { second.value = true; };
 			return second.value;
 		};
@@ -27,8 +27,8 @@ namespace sphinx::test {
 
 
 
-	function elvis_condition_once() {
-		var evals = 0;
+	fn elvis_condition_once() {
+		let evals = 0;
 		iife { evals = evals + 1; } ?: null;
 		assert_true(evals == 1);
     }

@@ -1,19 +1,19 @@
 // Runs the skytale encryption on some example string
 
-function pad(string, chunk) {
-	var missing = (chunk - (std::size(string) % chunk)) % chunk; 
+fn pad(string, chunk) {
+	let missing = (chunk - (std::size(string) % chunk)) % chunk; 
 	return string + (missing * ".");
 }
 
 
 
-function encrypt(plain, rows) {
-	var size = std::size(plain);
-	var cipher = " " * size;
-	var columns = size / rows;
+fn encrypt(plain, rows) {
+	let size = std::size(plain);
+	let cipher = " " * size;
+	let columns = size / rows;
 	for(i : std::range(0, size)) {
-		var row = i / columns;
-		var col = i % columns;
+		let row = i / columns;
+		let col = i % columns;
 		cipher[col * rows + row] = plain[i];
 	}
 	return cipher;
@@ -21,24 +21,24 @@ function encrypt(plain, rows) {
 
 
 
-function decrypt(plain, rows) {
+fn decrypt(plain, rows) {
 	return encrypt(plain, std::size(plain) / rows); 
 }
 
 
 
-function main() {
-	var rows = 5;
-	var words = [
+fn main() {
+	let rows = 5;
+	let words = [
 		"helloworld",
 		"loremipsum",
 		"skytale",
 		"crypto"
 	];
 	for(i : std::range(0, std::size(words))) {
-		var original = pad(words[i], rows);
-		var encrypted = encrypt(original, rows);
-		var decrypted = decrypt(encrypted , rows);
+		let original = pad(words[i], rows);
+		let encrypted = encrypt(original, rows);
+		let decrypted = decrypt(encrypted , rows);
 		std::println("original:  " + original);
 		std::println("encrypted: " + encrypted);
 		std::println("decrypted: " + decrypted);

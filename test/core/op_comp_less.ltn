@@ -1,5 +1,5 @@
 namespace sphinx::test {
-    function less_value() {
+    fn less_value() {
 		test_name("operator: <");
 
 		assert_equal(1 < 2, true);
@@ -17,7 +17,7 @@ namespace sphinx::test {
 
 
 	
-	function less_type() {
+	fn less_type() {
 		test_name("operator: < type");
 
 		assert_type(std::Bool, 1 < "0");

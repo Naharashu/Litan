@@ -1,4 +1,4 @@
-function main() {
+fn main() {
 	std::println("Umlaute: äüöÄÜÖ");
 	std::println("Україна");
 	std::println("日本");

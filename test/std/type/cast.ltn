@@ -1,8 +1,8 @@
 namespace sphinx::test {
 	namespace utils {
-		function test_cast(type, expected) {
+		fn test_cast(type, expected) {
 			for(e : expected) {
-				var (value, result) = e;
+				let (value, result) = e;
 				assert_equal_strict(std::cast(type, value), result);
 			}
 		}
@@ -10,7 +10,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_null() {
+	fn std_type_cast_null() {
 		utils::test_cast(std::Null, [
 			(null, null),
 			(true, null),
@@ -24,7 +24,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_bool() {
+	fn std_type_cast_bool() {
 		utils::test_cast(std::Bool, [
 			(null, false),
 			(false, false),
@@ -43,7 +43,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_int() {
+	fn std_type_cast_int() {
 		utils::test_cast(std::Int, [
 			(null, null),
 			(true, 1),
@@ -57,7 +57,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_float() {
+	fn std_type_cast_float() {
 		utils::test_cast(std::Float, [
 			(null, null),
 			(true, 1.0),
@@ -71,7 +71,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_string() {
+	fn std_type_cast_string() {
 		utils::test_cast(std::String, [
 			(null, null),
 			(true, null),
@@ -85,7 +85,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_array() {
+	fn std_type_cast_array() {
 		utils::test_cast(std::Array, [
 			(null, null),
 			(true, null),
@@ -101,7 +101,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_tuple() {
+	fn std_type_cast_tuple() {
 		utils::test_cast(std::Tuple, [
 			(null, null),
 			(true, null),
@@ -117,9 +117,9 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_fx() {
-		var fx_0 = lambda => null;
-		var fx_2 = lambda(a,b) => null;
+	fn std_type_cast_fx() {
+		let fx_0 = lambda => null;
+		let fx_2 = lambda(a,b) => null;
 		utils::test_cast(std::Function, [
 			(null, null),
 			(true, null),
@@ -135,7 +135,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_istream() {
+	fn std_type_cast_istream() {
 		utils::test_cast(std::IStream, [
 			(null, null),
 			(true, null),
@@ -151,7 +151,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_ostream() {
+	fn std_type_cast_ostream() {
 		utils::test_cast(std::OStream, [
 			(null, null),
 			(true, null),
@@ -167,7 +167,7 @@ namespace sphinx::test {
 
 
 	
-	function std_type_cast_iter() {
+	fn std_type_cast_iter() {
 		utils::test_cast(std::Iterator, [
 			(null, null),
 			(true, null),
@@ -180,7 +180,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_stop() {
+	fn std_type_cast_stop() {
 		utils::test_cast(std::IteratorStop, [
 			(null, null),
 			(true, null),
@@ -195,7 +195,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_rng() {
+	fn std_type_cast_rng() {
 		utils::test_cast(std::Random, [
 			(null, null),
 			(true, null),
@@ -210,7 +210,7 @@ namespace sphinx::test {
 
 
 	
-	function std_type_cast_clock() {
+	fn std_type_cast_clock() {
 		utils::test_cast(std::Clock, [
 			(null, null),
 			(true, null),
@@ -225,7 +225,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_type() {
+	fn std_type_cast_type() {
 		utils::test_cast(std::Type, [
 			(null, null),
 			(true, null),
@@ -241,8 +241,8 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_queue() {
-		var q = std::make_queue();
+	fn std_type_cast_queue() {
+		let q = std::make_queue();
 		std::push(q, 1);
 		std::push(q, false);
 		std::push(q, 1.5);
@@ -261,7 +261,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_struct_empty() {
+	fn std_type_cast_struct_empty() {
 		utils::test_cast(std::Struct, [
 			(null, null),
 			(true, null),
@@ -276,7 +276,7 @@ namespace sphinx::test {
 
 
 
-	function std_type_cast_coroutine() {
+	fn std_type_cast_coroutine() {
 		utils::test_cast(std::Coroutine, [
 			(null, null),
 			(true, null),

@@ -1,7 +1,7 @@
-function main(){
-	var clock = std::chrono::clock(); 
+fn main(){
+	let clock = std::chrono::clock(); 
 	for (i : std::range(0, 1000000)) {
-		var x = "A" + "BBBB" + "CCCCCCCC";
+		let x = "A" + "BBBB" + "CCCCCCCC";
 	}
 	std::println(std::str(std::chrono::to_seconds(clock)) + "s");
 	// std::println(std::debug::state());

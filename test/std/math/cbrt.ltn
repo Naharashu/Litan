@@ -1,5 +1,5 @@
 namespace sphinx::test {
-	function std_cbrt() {
+	fn std_cbrt() {
 		assert_equal_strict(std::round(std::cbrt(125.0)), 5);
 	}
 }

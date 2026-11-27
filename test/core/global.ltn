@@ -1,16 +1,16 @@
 namespace sphinx::test {
-	var just_null;
+	let just_null;
 
-	function global_default_null() {
+	fn global_default_null() {
 		assert_equal_strict(just_null, null);
 	}
 
 
-	var global_int = 4;
-	var global_str = "ABC";
-	var global_flt = 4.2;
+	let global_int = 4;
+	let global_str = "ABC";
+	let global_flt = 4.2;
 
-	function global_assigned_init() {
+	fn global_assigned_init() {
 		assert_equal_strict(global_int, 4);
 		assert_equal_strict(global_str, "ABC");
 		assert_equal_strict(global_flt, 4.2);
@@ -18,9 +18,9 @@ namespace sphinx::test {
 
 
 
-	var global_var;
+	let global_var;
 
-	function global_reassign() {
+	fn global_reassign() {
 		global_var = 4;
 		assert_equal_strict(global_var, 4);
 		global_var = "ABC";
@@ -31,9 +31,9 @@ namespace sphinx::test {
 
 
 
-	var global_lambda = lambda() => 42;
+	let global_lambda = lambda() => 42;
 
-	function global_lambda_call() {
+	fn global_lambda_call() {
 		assert_equal_strict(global_lambda(), 42);
 	} 
 }

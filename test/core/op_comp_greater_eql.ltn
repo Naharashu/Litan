@@ -1,5 +1,5 @@
 namespace sphinx::test {
-    function greater_equal() {
+    fn greater_equal() {
 		test_name("operator: >=");
 
 		assert_equal(true >= true, true);
@@ -21,7 +21,7 @@ namespace sphinx::test {
 
 
 
-	function greater_equal_type() {
+	fn greater_equal_type() {
 		test_name("operator: >= type");
 
 		assert_type(std::Bool, 1 >= "0");

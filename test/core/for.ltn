@@ -1,7 +1,7 @@
 namespace sphinx::test {
 	namespace utils {
-        function for_sum(begin, end, step) {
-			var sum = 0;
+        fn for_sum(begin, end, step) {
+			let sum = 0;
 			for (i : std::range(begin, end, step)) {
 				sum = sum + i;
 			}
@@ -10,8 +10,8 @@ namespace sphinx::test {
 
 
 
-		function for_skip(begin, end, step) {
-			var skipped = true;
+		fn for_skip(begin, end, step) {
+			let skipped = true;
 			for (i : std::range(begin, end, step)) {
 				skipped = false;
 			}
@@ -20,8 +20,8 @@ namespace sphinx::test {
 
 
 
-		function for_sum(begin, end) {
-			var sum = 0;
+		fn for_sum(begin, end) {
+			let sum = 0;
 			for (i : std::range(begin, end)) {
 				sum = sum + i;
 			}
@@ -30,8 +30,8 @@ namespace sphinx::test {
 
 
 
-		function ranged_sum(array) {
-			var sum = 0;
+		fn ranged_sum(array) {
+			let sum = 0;
 			for(elem : array) sum = sum + elem;
 			return sum;
 		}
@@ -39,7 +39,7 @@ namespace sphinx::test {
 
 
 
-    function for_loop() {
+    fn for_loop() {
 		assert_equal(utils::for_sum(0, 0, 1), 0);
 		assert_equal(utils::for_sum(1, 3, 1), 3);
 		assert_equal(utils::for_sum(0, 0), 0);
@@ -58,14 +58,14 @@ namespace sphinx::test {
 
 
 
-	function for_loop_except() {
+	fn for_loop_except() {
 		assert_except(lambda => utils::for_sum("A", 10, 1));
 		assert_except(lambda => utils::for_sum(null, null, null));
 	}
 
 
 	
-	function for_loop_skip() {
+	fn for_loop_skip() {
 		assert_true(utils::for_skip(0, 0, 1));
 		assert_false(utils::for_skip(0, 10, 1));
 		assert_true(utils::for_skip(0, 0, -1));
@@ -73,7 +73,7 @@ namespace sphinx::test {
 
 
 
-	function for_ranged() {
+	fn for_ranged() {
 		assert_equal(15, utils::ranged_sum([1,2,3,4,5]));
 		assert_equal(9, utils::ranged_sum([3,3,3]));
 		assert_equal(0, utils::ranged_sum([]));
@@ -81,8 +81,8 @@ namespace sphinx::test {
 
 
 
-	function for_ranged_expr() {
-		var sum = 0;
+	fn for_ranged_expr() {
+		let sum = 0;
 		for(number : [1,2,3,4,5]) {
 			sum = sum + number;
 		}
@@ -91,8 +91,8 @@ namespace sphinx::test {
 
 
 
-	function for_string() {
-		var codes = [
+	fn for_string() {
+		let codes = [
 			0x0414,
 			0x0440,
 			0x0430,
@@ -100,7 +100,7 @@ namespace sphinx::test {
 			0x043E,
 			0x043D,
 		];
-		var index = 0;
+		let index = 0;
 		for(c : "Дракон") {
 			assert_equal_strict(codes[index], c);
 			index = index + 1;
@@ -109,8 +109,8 @@ namespace sphinx::test {
 
 
 
-	function for_ranged_empty() {
-		var sum = 0;
+	fn for_ranged_empty() {
+		let sum = 0;
 		for(number : []) {
 			sum = sum + number;
 		}
@@ -119,12 +119,12 @@ namespace sphinx::test {
 
 
 
-	function for_ranged_iife() {
-		var sum = 0;
+	fn for_ranged_iife() {
+		let sum = 0;
 		for(number : iife { 
-			var array1 = [1,2,3,4,5];
-			var array2 = array1;
-			var array3 = array2;
+			let array1 = [1,2,3,4,5];
+			let array2 = array1;
+			let array3 = array2;
 			return array3;
 		}) {
 			sum = sum + number;
@@ -134,7 +134,7 @@ namespace sphinx::test {
 
 
 
-	function for_ranged_except() {
+	fn for_ranged_except() {
 		for(number : [1,2,3,4,5]) {
 			if(number == 5) throw 42;
 		}
@@ -146,12 +146,12 @@ namespace sphinx::test {
 
 
 
-	function for_scope() {
-		var x = 1337;
-		var had_run = false;
+	fn for_scope() {
+		let x = 1337;
+		let had_run = false;
 		for(i : std::range(0, 1)) {
 			assert_equal_strict(x, 1337);
-			var x = 0;
+			let x = 0;
 			assert_equal_strict(x, 0);
 			x = 42;
 			assert_equal_strict(x, 42);
@@ -163,12 +163,12 @@ namespace sphinx::test {
 
 
 
-	function for_ranged_body_scope() {
-		var x = 1337;
-		var had_run = false;
+	fn for_ranged_body_scope() {
+		let x = 1337;
+		let had_run = false;
 		for(i:[1]) {
 			assert_equal_strict(x, 1337);
-			var x = 0;
+			let x = 0;
 			assert_equal_strict(x, 0);
 			x = 42;
 			assert_equal_strict(x, 42);
@@ -180,8 +180,8 @@ namespace sphinx::test {
 
 
 
-	function for_nested() {
-		var array = [];
+	fn for_nested() {
+		let array = [];
 		for (x : [1,2,3]) {
 			for (y : [10,20,30]) {
 				array->push(x * y);
@@ -196,8 +196,8 @@ namespace sphinx::test {
 
 
 
-	function for_ranged_head_scope() {
-		var i = 42;
+	fn for_ranged_head_scope() {
+		let i = 42;
 		for(i : [1,2,3]) {}
 		assert_equal_strict(i, 42);
 	}
