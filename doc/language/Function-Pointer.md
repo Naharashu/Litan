@@ -11,20 +11,20 @@ Underscores `_` are used as placeholders to distinguish overloaded functions.
 ## Examples
 
 ```javascript
-function foo(a, b, c) {
+fn foo(a, b, c) {
 	std::println("I have 3 parameters: " 
 		+ std::string(a) + ", "
 		+ std::string(b) + ", " 
 		+ std::string(c));
 }
 
-function foo(a, b) {
+fn foo(a, b) {
 	std::println("I have 2 parameters: " 
 		+ std::string(a) + ", " 
 		+ std::string(b));
 }
 
-function main() {
+fn main() {
 	std::invoke(&foo(_,_,_), [1, 2, 3]);
 	std::invoke(&foo(_,_), [42, 1337]);
 }

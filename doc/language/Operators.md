@@ -73,25 +73,19 @@
 | Numeric | Numeric | Float  | Power  |
 
 ```js
-function main() {
+fn main() {
 	std::println(20 + 22); // 42
 }
-```
 
-```js
-function main() {
+fn main() {
 	std::println("Hello" + " " + "World"); // Hello World
 }
-```
 
-```js
-function main() {
+fn main() {
 	std::println([1,2,3] + [4,5,6]); // [1, 2, 3, 4, 5, 6]
 }
-```
 
-```js
-function main() {
+fn main() {
 	std::println(2**10); // 1024
 }
 ```
@@ -122,19 +116,15 @@ function main() {
 | Integral | Integral | Int    | Bitwise xor |
 
 ```js
-function main() {
+fn main() {
 	std::println(0b11 & 0b10); // 2
 }
-```
 
-```js
-function main() {
+fn main() {
 	std::println(0b01 | 0b10); // 3
 }
-```
 
-```js
-function main() {
+fn main() {
 	std::println(0b01 ^ 0b11); // 2
 }
 ```
@@ -148,7 +138,7 @@ function main() {
 | Integral | Int    | Bitwise not/Bit flip |
 
 ```js
-function main() {
+fn main() {
 	std::println(~0b0); // -1
 }
 ```
@@ -307,4 +297,4 @@ It can be used to cast is some well defined cases:
 Checked cast at runtime.
 The dynamic cast checks if an object is of the requested type.
 If the types match, the reference is returned as an valid optional.
-If the types do not match, a null optional is returned instead. 
+If the types do not match, a null optional is returned instead.

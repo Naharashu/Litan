@@ -141,9 +141,9 @@ Returns an array of tuples. Each tuple contains the elements that are at the sam
 If one array is larger than the other, extraneus elements will be ignored.
 
 ```js
-var a = [1,2,3];
-var b = [4,5,6,7];
-var c = a->zipped(b); // c == [(1,4), (2,5), (3,6)]
+let a = [1,2,3];
+let b = [4,5,6,7];
+let c = a->zipped(b); // c == [(1,4), (2,5), (3,6)]
 ```
 
 
@@ -177,8 +177,8 @@ A single trailing comma is allowed.
 
 Example:
 ```js
-function main() {
-	var array = [1, 2, 3,];
+fn main() {
+	let array = [1, 2, 3,];
 	std::println(array);
 }
 ```

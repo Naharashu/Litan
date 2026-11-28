@@ -9,14 +9,14 @@ Either as a function-declaration or as a lambda-expression.
 To the declare a coroutine the coroutine qualifier is required.
 
 ```js
-function foo() coroutine {
+fn foo() coroutine {
 	// Body
 }
 ```
 
 ```js
-function main() {
-	var f = lambda() coroutine { 
+fn main() {
+	let f = lambda() coroutine { 
 		// body
 	};
 }
@@ -48,18 +48,18 @@ Couroutines can directly be called with the call operator.
 The initial call creating the coroutine object can take any number of argument.
 
 ```js
-function f(x) coroutine {
+fn f(x) coroutine {
 	yield 1;
 	yield 2;
 	return x;
 }
 
-function main() {
-	var cor_0 = f(42);
-	var (cor_1, val_1) = cor_0();
-	var (cor_2, val_2) = cor_1();
-	var (cor_3, val_3) = cor_2();
-	var (cor_4, val_4) = cor_3(); // cor_4 is null
+fn main() {
+	let cor_0 = f(42);
+	let (cor_1, val_1) = cor_0();
+	let (cor_2, val_2) = cor_1();
+	let (cor_3, val_3) = cor_2();
+	let (cor_4, val_4) = cor_3(); // cor_4 is null
 	std::println(val_1);
 	std::println(val_2);
 	std::println(val_3);
@@ -82,14 +82,14 @@ Coroutines can iterated and wrap into an iterator with std::iter.
 The Iterator continues until return is encountered.
 
 ```js
-function g() coroutine {
+fn g() coroutine {
 	yield 1;
 	yield 2;
 	yield 3;
 	return 4;
 }
 
-function main() {
+fn main() {
 	for(x : g()) {
 		std::println(x);
 	}

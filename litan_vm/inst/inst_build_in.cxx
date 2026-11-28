@@ -134,6 +134,7 @@ namespace ltn::vm::inst {
 		table[FxCode::CHRONO_CLOCK]      = as_build_in<stdlib::clock_new>;
 		table[FxCode::CHRONO_TO_SECONDS] = as_build_in<stdlib::to_seconds>;
 		table[FxCode::CHRONO_TO_MILLI_SECONDS] = as_build_in<stdlib::to_milliseconds>;
+		table[FxCode::CHRONO_TO_NANO_SECONDS] = as_build_in<stdlib::to_nanoseconds>;
 
 		// Container
 		table[FxCode::INSERT]            = as_build_in<stdlib::insert>;

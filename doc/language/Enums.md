@@ -9,7 +9,7 @@ enum my_enum {
 ```
 
 ```js
-function main() {
+fn main() {
 	std::println(my_enum::FOO);
 	std::println(my_enum::BAR);
 	std::println(my_enum::BAZ);

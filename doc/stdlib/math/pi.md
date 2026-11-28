@@ -8,7 +8,7 @@ define pi = 3.14159265359;
 ## Examples
 ### 1)
 ```js
-function main() {
+fn main() {
 	std::println(std::pi);
 }
 ```

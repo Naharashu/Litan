@@ -15,12 +15,11 @@ Additionally an indentifier must NOT start with a number.
 
 Reserved keywords cannot be used outside their specified use case. 
 
-- `function`
-- `lambda`
+- `fn`
+- `let`
 - `while`
 - `for`
 - `return`
-- `var`
 - `if`
 - `else`
 - `return`
@@ -65,9 +64,9 @@ Using any of these might result in name collsions and unexpected behavior.
 Variables are conventionally named in `snake_case`.
 
 ```js
-var foo;
-var bar;
-var baz;
+let foo;
+let bar;
+let baz;
 ```
 
 ## Functions
@@ -75,7 +74,7 @@ var baz;
 Functions are conventionally named in `snake_case`.
 
 ```js
-function foo() {
+fn foo() {
 	// Code goes here
 }
 ```

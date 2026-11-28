@@ -28,19 +28,19 @@ The Assigment-Statement assigns the value of the expression on the right to an a
 (1)
 
 ```js
-var `name`;
+let `name`;
 ```
 
 (2)
 
 ```js
-var `name` = `expr`;
+let `name` = `expr`;
 ```
 
 (3)
 
 ```js
-var (`bind-list`) = `expr`;
+let (`bind-list`) = `expr`;
 ```
 
 The New-Variable-Statement creates one or more new variables.  
@@ -58,20 +58,20 @@ If the expressions provides less elements than the binding requires, an exceptio
 Examples:
 
 ```js
-var foo;
+let foo;
 ```
 
 ```js
-var bar = "Hello, World!"; 
+let bar = "Hello, World!"; 
 ```
 
 ```js
-var (a, b) = (1, 2); 
-var (c, d) = (42, 1337, 666); 
+let (a, b) = (1, 2); 
+let (c, d) = (42, 1337, 666); 
 ```
 
 ```js
-var (a, (b, c)) = (1, (2,3)); 
+let (a, (b, c)) = (1, (2,3)); 
 ```
 
 
@@ -142,14 +142,14 @@ for (c : "ABC") {
 ```
 
 ```js
-var array = [1,2,3,4,5];
+let array = [1,2,3,4,5];
 for (elem : array) {
 	std::println(elem);
 }
 ```
 
 ```js
-var array = [(11,"11"),(22,"22"),(33,"33")];
+let array = [(11,"11"),(22,"22"),(33,"33")];
 for ((num, str) : array) {
 	std::println(std::str(num) + " : " + str);
 }
@@ -177,7 +177,7 @@ If a function ends without an explicit return statement null is returned by defa
 Example:
 
 ```js
-function f() {
+fn f() {
     return 42;
 }
 ```

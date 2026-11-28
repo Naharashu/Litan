@@ -6,9 +6,9 @@ A boolean value can be implicitly converted or casted to every numeric type wher
 
 **Example**
 ```js
-function main() {
-	var a = true;
-	var b = false;
+fn main() {
+	let a = true;
+	let b = false;
 }
 ```
 

@@ -56,19 +56,12 @@ The elements in the tuple are compared lexikographically. They are compared from
 
 ## Example
 ```js
-function main() {
-	var tuple = (1, 2.4, 3); // tuple of type tuple<int, float, int>
-	std::println(tuple[0]); // int 0 
-	std::println(tuple[1]); // float 2.4
-	std::println(tuple[1 + 1]); // any 3
+fn main() {
+	let tuple = (1, 2.4, 3); // tuple of type tuple<int, float, int>
 }
-```
 
-Use a trailing comma to create single element tuples. 
-
-```js
-function main() {
-	var empty = (); 
-	var tuple = (1,); 
+fn main() {
+	let empty = ();
+	let tuple = (1,);
 }
 ```

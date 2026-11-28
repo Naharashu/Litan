@@ -4,6 +4,8 @@
 #include "litan_core/fxcodes.hxx"
 using namespace std::string_view_literals;
 
+using ltn::FxCode;
+
 namespace ltn::c {
 	const std::unordered_map<std::string_view, FxCode> table{
 		{"algorithm_sort_ascn",      FxCode::SORT_ASCN},
@@ -19,6 +21,7 @@ namespace ltn::c {
 		{"chrono_clock",             FxCode::CHRONO_CLOCK},
 		{"chrono_to_seconds",        FxCode::CHRONO_TO_SECONDS},
 		{"chrono_to_milliseconds",   FxCode::CHRONO_TO_MILLI_SECONDS},
+		{"chrono_to_nanosecond", FxCode::CHRONO_TO_NANO_SECONDS},
 
 		{"queue",                    FxCode::QUEUE_NEW},
 		{"stack",                    FxCode::STACK_NEW},

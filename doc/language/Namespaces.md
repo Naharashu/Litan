@@ -19,21 +19,21 @@ namespace /*name*/::/*name*/... {
 ### Example
 ```js
 namespace foo {
-    function fx() => 42
+    fn fx() => 42
 	namespace bar {
-	    function fx() => 1
+	    fn fx() => 1
 	}
 }
 
 namespace bar {
-    function fx() => 1337
+    fn fx() => 1337
 }
 
 namespace foo::bar::baz {
-    function fx() => 2
+    fn fx() => 2
 }
 
-function main() {
+fn main() {
 	std::println(foo::fx());
 	std::println(bar::fx());
 	std::println(foo::bar::fx());

@@ -4,7 +4,7 @@ Global defintion of e / Euler's number
 ## Examples
 ### 1)
 ```js
-function main() {
+fn main() {
 	std::println(std::e);
 }
 ```

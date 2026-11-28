@@ -5,7 +5,7 @@
 Every Litan function starts with its header. Every parameter can annotated with type by adding a colon `:` and a typename.
 
 ```js
-function name(param1, param1, ...) /*Qualifiers*/
+fn name(param1, param1, ...) /*Qualifiers*/
 ```
 
 
@@ -14,12 +14,12 @@ function name(param1, param1, ...) /*Qualifiers*/
 After the header follows the function body. There are two different types of bodies. Either a block statement can used as body or a single expression with an arrow `=>` in front. The later is equivalent to a block statement function only containing a single return statement.
 
 ```javascript
-function name(param1, ...) {  
+fn name(param1, ...) {  
     // Some code here  
 }
 ```
 ```javascript
-function name(param1, ...) => // Expression goes here  
+fn name(param1, ...) => // Expression goes here  
 ```
 
 ## Main-Function
@@ -28,31 +28,31 @@ The function main() with zero or one parameter is the default starting point of 
 
 ## Examples
 ```javascript
-function hello() {  
+fn hello() {  
     return "Hello World";
 }
 ```
 
 ```javascript
-function main() {  
+fn main() {  
     std::println("Hello World");
 }
 ```
 
 ```javascript
-function main(args) {  
+fn main(args) {  
     std::println(args);
 }
 ```
 
 ```javascript
-function add(a, b) const {
+fn add(a, b) const {
     return a + b;
 }
 ```
 
 ```javascript
-function add(a, b) const private => a + b
+fn add(a, b) const private => a + b
 ```
   
 ## Calls
@@ -68,4 +68,4 @@ function add(a, b) const private => a + b
 * A private function cannot be called from an ouitside namespace  
 
 ### extern
-* An extern function can be called from the outside. It's address is added to fx table. Extern functions can be used as alternative main functions. An extern function must have either 0 or 1 paramter. `main()` and `main(args)` are declared extern by default. 
+* An extern function can be called from the outside. It's address is added to fx table. Extern functions can be used as alternative main functions. An extern function must have either 0 or 1 paramter. `main()` and `main(args)` are declared extern by default.

@@ -4,10 +4,10 @@ Function pointers are callable that can be saved and passed around to invoke lat
 
 **Example**
 ```js
-function main() {
-	var str = "Hello World";
-	var fx_ref    = &std::println(_);
-	var fx_lambda = lambda(x) => std::println(x);
+fn main() {
+	let str = "Hello World";
+	let fx_ref    = &std::println(_);
+	let fx_lambda = lambda(x) => std::println(x);
 	fx_ref(str);
 	fx_lambda(str);
 }

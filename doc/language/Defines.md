@@ -7,7 +7,7 @@ namespace my_namespace {
 	def bar = 42;
 }
 
-function main() {
+fn main() {
 	std::println(my_namespace::foo);
 	std::println(my_namespace::bar);
 }

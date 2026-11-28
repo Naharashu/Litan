@@ -7,7 +7,7 @@ Variables can be declared inside functions and in global space.
 The following code listing shows a the structure of a variable declaration.
 
 ```js
-var /*name*/ /*qualifiers... (optional, only for global)*/ = /*expression(optional)*/;  
+let /*name*/ /*qualifiers... (optional, only for global)*/ = /*expression(optional)*/;  
 ```
 
 The type and expression is optional.
@@ -15,10 +15,10 @@ The type and expression is optional.
 ## Examples
 
 ```js
-function main() {
-	var foo; 
-	var bar = 42; 
-	var baz = "Hello World"; 
+fn main() {
+	let foo; 
+	let bar = 42; 
+	let baz = "Hello World"; 
 	std::println(foo);
 	std::println(bar);
 	std::println(baz);

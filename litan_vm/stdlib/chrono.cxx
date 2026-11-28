@@ -1,6 +1,7 @@
 #include "chrono.hxx"
 #include "litan_vm/Exception.hxx"
 #include "litan_vm/inst/instructions.hxx"
+#include <chrono>
 
 namespace ltn::vm::stdlib {
 	Value clock_new::func(Context * context, const Value * args)  {
@@ -34,4 +35,9 @@ namespace ltn::vm::stdlib {
 	Value to_milliseconds::func(Context * context, const Value * args)  {
 		return value::floating(to_seconds::func(context, args).f * 1000.0);
 	}
+
+	Value to_nanoseconds::func(Context * context, const Value * args)  {
+		return value::floating(to_seconds::func(context, args).f * 1e9);
+	}
+
 }

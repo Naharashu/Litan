@@ -3,9 +3,9 @@
 A clock tracks the time since its creation. It's created by std::chrono::clock() and be casted to a floating point value representing the elapsed seconds.
 
 ```js
-function main() {
-	var clock = std::chrono::clock();
-	var seconds = std::float(clock);
+fn main() {
+	let clock = std::chrono::clock();
+	let seconds = std::float(clock);
 	std::println(std::string(seconds) + "s");
 }
 ```

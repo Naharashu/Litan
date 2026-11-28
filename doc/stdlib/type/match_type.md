@@ -31,13 +31,13 @@ Same as the 3 parameter overload but the `default_case` throws an exception.
 ## Examples
 
 ```
-function f(x) => std::match_type(x, [
+fn f(x) => std::match_type(x, [
 	(<int>,   lambda(x) => std::println("This in an int")),
 	(<float>, lambda(x) => std::println("This in a float")),
     ],        lambda(x) => std::println("Another type"))
 
 
-function main() {
+fn main() {
 	f(42);
 	f(13.37);	
 	f("Hello World");	

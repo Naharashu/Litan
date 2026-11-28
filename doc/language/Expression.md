@@ -24,15 +24,15 @@
 Examples:
 
 ```js
-function main() {
-	var x = (lambda (a, b) => a + b)(1, 3);
+fn main() {
+	let x = (lambda (a, b) => a + b)(1, 3);
 	std::println(x); // 4
 }
 ```
 
 ```js
-function main() {
-	var hello = lambda(name) => "Hello " + std::string(name); 
+fn main() {
+	let hello = lambda(name) => "Hello " + std::string(name); 
 	std::println((hello)("World")); // Hello World
 }
 ```
@@ -50,11 +50,11 @@ If an IIFE does not return `null` is returned by default.
 Examples:
 
 ```js
-function main() {
-	var foo = iife {
-		var a = 1;
-		var b = 2;
-		var c = 3;
+fn main() {
+	let foo = iife {
+		let a = 1;
+		let b = 2;
+		let c = 3;
 		return a + b + c;
 	};
 	std::println(foo);
@@ -66,10 +66,10 @@ The output is
 ```
 
 ```js
-function main() {
-	var bar = 21;
-	var foo = iife {
-		var factor = 2;
+fn main() {
+	let bar = 21;
+	let foo = iife {
+		let factor = 2;
 		return factor * bar;
 	};
 	std::println(foo);
@@ -134,16 +134,16 @@ Captures and parameters are optional and can be omitted.
 Examples:
 
 ```js
-function main() {
-	var fx = lambda(a, b) => a + b;
+fn main() {
+	let fx = lambda(a, b) => a + b;
 	std::println((fx)(20, 22));
 }
 ```
 
 ```js
-function main() {
-	var x = 41;
-	var fx = lambda[x] {
+fn main() {
+	let x = 41;
+	let fx = lambda[x] {
 		return x + 1;
 	};
 	std::println((fx)());
@@ -221,7 +221,7 @@ __namespace__
 ### Function Reflection [`expr.reflect.fucntion`]
 
 ```js
-reflect(function `function-id`(`placeholder-list`))
+reflect(fn `function-id`(`placeholder-list`))
 ```
 
 A function query returns information reagrding a function. For functions with parameters placeholders _ are used.

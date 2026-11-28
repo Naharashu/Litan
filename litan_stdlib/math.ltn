@@ -33,7 +33,6 @@ namespace std {
 		=> build_in(math_abs)
 
 
-
 	fn hypot(a, b) const
 		=> build_in(math_hypot)
 

@@ -4,7 +4,7 @@ Global definition of the constant tau = 2 * pi
 ## Examples
 ### 1)
 ```js
-function main() {
+fn main() {
 	std::println(std::tau);
 }
 ```

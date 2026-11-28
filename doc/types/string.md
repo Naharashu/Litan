@@ -32,9 +32,9 @@ An empty delimiter causes the string to separated between every unicode characte
 A new string can be created by using a string literal e.g. `"Hello World"` or `"Test"`.
 
 ```js
-function main() {
-	var a = "Hello";
-	var b = "World";
+fn main() {
+	let a = "Hello";
+	let b = "World";
 
 	// print HelloWorld
 	std::print(a);

@@ -5,9 +5,9 @@ A value of type float can be created by a float literal e.g. `0.0`, `-1.0` or `4
 
 **Example**
 ```js
-function main() {
-	var a = 42.0;
-	var b = 1337.0;
+fn main() {
+	let a = 42.0;
+	let b = 1337.0;
 	std::println(a);
 	std::println(b);
 }

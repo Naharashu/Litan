@@ -4,8 +4,8 @@ The null type indicates a non-existing value. A value of type null can be create
 
 **Example**
 ```js
-function main() {
-	var a = null;
+fn main() {
+	let a = null;
 }
 ```
 

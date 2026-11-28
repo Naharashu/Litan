@@ -100,6 +100,8 @@ namespace ltn {
 		CHRONO_CLOCK = 0x90,
 		CHRONO_TO_SECONDS,
 		CHRONO_TO_MILLI_SECONDS,
+		CHRONO_TO_NANO_SECONDS,
+		CHRONO_NOW,
 
 		// container
 		PUSH = 0xa0,
