@@ -1,0 +1,10 @@
+struct Person {
+    let name;
+    let age;
+    let balance;
+}
+
+fn main() {
+    let Alice = Person("Alice", 19, 10000);
+    std::println(Alice.name);
+}
