@@ -11,6 +11,7 @@ namespace ltn::c::ast {
 		struct Global;
 		struct Function;
 		struct Enumeration;
+		struct Struct;
 	}
 
 	namespace expr {
@@ -26,6 +27,7 @@ namespace ltn::c::ast {
 	using glob_ptr = std::unique_ptr<decl::Global>;
 	using func_ptr = std::unique_ptr<decl::Function>;
 	using enum_ptr = std::unique_ptr<decl::Enumeration>;
+	using struct_ptr = std::unique_ptr<decl::Struct>;
 
 	using bind_ptr = std::unique_ptr<bind::Binding>;
 	using expr_ptr = std::unique_ptr<expr::Expression>;

@@ -56,3 +56,18 @@ fn main() {
 	std::println(x.bar);
 }
 ```
+
+'Struct' works as alias for 'present':
+
+```js
+struct Person {
+    let name;
+    let age;
+}
+
+fn main() {
+    let person = Person("Alice", 30);
+    std::println(person.name);
+    std::println(person.age);
+}
+```

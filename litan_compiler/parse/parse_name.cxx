@@ -18,7 +18,7 @@ namespace ltn::c {
 
 
 	std::string parse_preset_name(Tokens & tokens) {
-		return parse_indentifier(tokens, "invalid preset name");
+		return parse_indentifier(tokens, "invalid struct name");
 	}
 
 

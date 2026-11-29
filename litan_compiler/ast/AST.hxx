@@ -5,6 +5,7 @@
 #include "litan_compiler/ast/decl/Definition.hxx"
 #include "litan_compiler/ast/decl/Global.hxx"
 #include "litan_compiler/ast/decl/Function.hxx"
+#include "litan_compiler/ast/decl/Struct.hxx"
 #include "litan_compiler/ast/expr/Expression.hxx"
 #include "litan_compiler/ast/stmt/Statement.hxx"
 #include "types.hxx"
@@ -15,6 +16,7 @@ namespace ltn::c::ast {
 		std::vector<defn_ptr> definitions;
 		std::vector<glob_ptr> globals;
 		std::vector<enum_ptr> enums;
+		std::vector<struct_ptr> structs;
 	};
 
 	Program & operator+=(Program & ast, Program addition);

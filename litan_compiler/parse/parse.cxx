@@ -181,6 +181,15 @@ namespace ltn::c {
 						throw unclosed_namespace(tokens);
 					}
 				}
+				else if(auto declaration = match(TT::INDENTIFIER, tokens)) {
+					if(declaration->str == "struct" || declaration->str == "preset") {
+						auto fx = parse_struct(tokens, namestack.top());
+						ast.functions.push_back(std::move(fx));
+					}
+					else {
+						throw unknown_declaration(tokens);
+					}
+				}
 				else {
 					throw unknown_declaration(tokens);
 				}

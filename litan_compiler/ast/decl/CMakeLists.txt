@@ -6,4 +6,5 @@ target_sources(litan_compiler PRIVATE
 	Definition.cxx
 	Global.cxx
 	Static.cxx
+	Struct.cxx
 )

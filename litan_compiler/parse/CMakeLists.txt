@@ -23,6 +23,7 @@ target_sources(litan_compiler PRIVATE
 	"parse_primary.cxx"
 	"parse_reflect.cxx"
 	"parse_statement.cxx"
+	"parse_struct.cxx"
 	"parse_switch.cxx"
 	"parse_unary.cxx"
 	"parse.cxx"

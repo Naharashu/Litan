@@ -13,6 +13,7 @@ namespace ltn::c::ast {
         merge_std_vectors(ast.enums,       std::move(addition.enums));
         merge_std_vectors(ast.functions,   std::move(addition.functions));
         merge_std_vectors(ast.globals,     std::move(addition.globals));
+        merge_std_vectors(ast.structs,     std::move(addition.structs));
     }
 
 

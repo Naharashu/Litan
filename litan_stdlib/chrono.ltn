@@ -13,6 +13,9 @@ namespace std {
 		fn to_milliseconds(clock) 
 			=> build_in(chrono_to_milliseconds)
 
+		fn to_nanoseconds(clock) 
+			=> build_in(chrono_to_nanoseconds)
+
 			
 
 		fn wait(seconds) {
