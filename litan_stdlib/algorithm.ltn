@@ -80,4 +80,10 @@ namespace std {
 	
 	fn reduce_r(iter, fx) const
 		=> std::reduce_l(std::reversed(iter), fx)
+
+	fn swap(a, b) {
+		let c = a;
+		a = b;
+		b = c;
+	}
 }

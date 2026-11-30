@@ -30,7 +30,7 @@ typedef ltn_Tuple(*ltn_FuncAllocTuple)(ltn_Context *, const ltn_Value *, uint64_
 typedef ltn_Map(*ltn_FuncAllocMap)(ltn_Context *, const ltn_Value *, const ltn_Value *, uint64_t);
 typedef ltn_String(*ltn_FuncAllocString)(ltn_Context *, const char * data);
 
-typedef ltn_Value(*ltn_FuncValueNull)();
+typedef ltn_Value(*ltn_FuncValueNull)(void);
 typedef ltn_Value(*ltn_FuncValueBool)(ltn_Bool);
 typedef ltn_Value(*ltn_FuncValueInt)(ltn_Int);
 typedef ltn_Value(*ltn_FuncValueFloat)(ltn_Float);

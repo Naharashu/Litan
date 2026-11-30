@@ -46,6 +46,7 @@ namespace ltn::vm::stdlib {
 
 	Value tuple_front::func(Context *, const Value * args) {
 		const Tuple * tuple = req_tuple(args + 0);
+		if(tuple->empty()) throw except::out_of_range();
 		return tuple->unsafe_front();
 	}
 
@@ -53,6 +54,7 @@ namespace ltn::vm::stdlib {
 
 	Value tuple_back::func(Context *, const Value * args) {
 		const Tuple * tuple = req_tuple(args + 0);
+		if(tuple->empty()) throw except::out_of_range();
 		return tuple->unsafe_back();
 	}
 

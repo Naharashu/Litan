@@ -109,4 +109,10 @@ namespace std {
 	
 	fn remove(collection, index)          
 		=> build_in(container_remove)
+
+	fn swap(collection, a, b) {
+		let c = std::at(collection, a);
+		collection[a] = std::at(collection, b);
+		collection[b] = c;
+	}
 }

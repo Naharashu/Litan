@@ -48,8 +48,8 @@ ltn_NativeFunctionInfo ltn_exports[] = {
 
 
 
-void init() {}
-void gc_mark() {}
+void init(void) {}
+void gc_mark(void) {}
 
 
 extern ltn_PluginInfo ltn_plugin_info;
